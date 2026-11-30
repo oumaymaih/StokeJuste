@@ -225,6 +225,7 @@ const dict: Record<Lang, Record<string, string>> = {
     lpCtaTitle: "Prêt à réduire le gaspillage ?",
     lpCtaText: "Rejoignez StockJuste et reprenez le contrôle de votre stock dès aujourd'hui.",
     lpFooter: "Tous droits réservés.",
+    backHome: "Retour à l'accueil",
   },
   ar: {
     slogan: "دبّر أفضل. لا تُهدر بعد اليوم.",
@@ -369,7 +370,7 @@ const dict: Record<Lang, Record<string, string>> = {
     leastSold: "المنتجات الأقل مبيعًا",
     soldUnits: "مباع",
     //
-        alertsTitle: "تدبير التنبيهات",
+    alertsTitle: "تدبير التنبيهات",
     alertsSub: "تتبع نفاد المخزون وتواريخ انتهاء الصلاحية",
     refresh: "تحديث",
     filterAll: "الكل",
@@ -411,7 +412,7 @@ const dict: Record<Lang, Record<string, string>> = {
     errSamePwd: "يجب أن تكون كلمة المرور الجديدة مختلفة.",
     errNoShop: "لا توجد مؤسسة مرتبطة بهذا الحساب.",
     //
-        lpNavFeatures: "المميزات",
+    lpNavFeatures: "المميزات",
     lpNavHow: "كيف يعمل",
     lpLogin: "تسجيل الدخول",
     lpSignup: "إنشاء حساب",
@@ -444,6 +445,7 @@ const dict: Record<Lang, Record<string, string>> = {
     lpCtaTitle: "هل أنت مستعد لتقليل الهدر؟",
     lpCtaText: "انضم إلى StockJuste واستعد التحكم في مخزونك منذ اليوم.",
     lpFooter: "جميع الحقوق محفوظة.",
+    backHome: "العودة إلى الصفحة الرئيسية",
   },
 };
 

@@ -6,6 +6,7 @@ import LangSwitch from "./LangSwitch";
 import panneauFr from "../../assets/panneau-gauche.png";
 import panneauAr from "../../assets/panneau-gauche-ar.png";
 import "./auth.css";
+import BackHome from "./BackHome";
 
 export default function ForgotPasswordPage() {
   const { lang, t, tErr } = useLang();
@@ -30,12 +31,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="auth-page">
-      <section className="auth-brand">
+     <div className="auth-page signup">
+    <section className="auth-brand">
         <img className="auth-brand-img" src={lang === "ar" ? panneauAr : panneauFr} alt="StockJuste" />
       </section>
 
       <section className="auth-card">
+        <BackHome />
         <LangSwitch />
 
         {sent ? (
@@ -74,6 +76,7 @@ export default function ForgotPasswordPage() {
             </p>
           </>
         )}
+        
       </section>
     </div>
   );

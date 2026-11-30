@@ -329,3 +329,21 @@ html[dir="rtl"] .auth-brand-img {
   .auth-brand { height: auto; max-height: 260px; }
   .auth-brand-img { max-height: 260px; }
 }
+.back-home {
+  position: fixed; top: 12px; inset-inline-start: 20px; z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 30px;
+  border: 1.5px solid #f97316; background: #fff; color: #f97316;
+  font-weight: 600; font-size: .9rem; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, .15);
+  transition: background .15s;
+}
+.back-home:hover { background: #fff1e3; }
+
+/* Descend un peu le contenu pour ne pas toucher le logo */
+.auth-page { padding-top: 64px; }
+.auth-page.success-page { padding-top: 32px; }
+@media (max-width: 560px) {
+  .back-home span { display: none; }
+  .back-home { padding: 9px; }
+}

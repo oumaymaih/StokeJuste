@@ -6,6 +6,7 @@ import LangSwitch from "./LangSwitch";
 import panneauFr from "../../assets/panneau-gauche.png";
 import panneauAr from "../../assets/panneau-gauche-ar.png";
 import "./auth.css";
+import BackHome from "./BackHome";
 
 export default function ResetPasswordPage() {
   const { lang, t, tErr } = useLang();
@@ -38,9 +39,11 @@ export default function ResetPasswordPage() {
     <div className="auth-page">
       <section className="auth-brand">
         <img className="auth-brand-img" src={lang === "ar" ? panneauAr : panneauFr} alt="StockJuste" />
+    
       </section>
 
       <section className="auth-card">
+        <BackHome />
         <LangSwitch />
 
         {done ? (

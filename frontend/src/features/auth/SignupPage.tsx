@@ -6,6 +6,7 @@ import LangSwitch from "./LangSwitch";
 import panneauFr from "../../assets/panneau-gauche.png";
 import panneauAr from "../../assets/panneau-gauche-ar.png";
 import "./auth.css";
+import BackHome from "./BackHome";
 
 type Form = {
   nom: string;
@@ -99,8 +100,9 @@ export default function SignupPage() {
 
   if (done) {
     return (
-      <div className="auth-page success-page">
-        <section className="success-card">
+       <div className="auth-page signup">
+      
+      <section className="auth-brand">
           <div className="success-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
               strokeLinecap="round" strokeLinejoin="round">
@@ -144,6 +146,7 @@ export default function SignupPage() {
       </section>
 
       <section className="auth-card wide">
+        <BackHome />
         <LangSwitch />
         <h3 className="left">{t("signupTitle")}</h3>
         <p className="auth-sub left">{t("signupSub")}</p>

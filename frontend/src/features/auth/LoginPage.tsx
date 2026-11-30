@@ -6,6 +6,7 @@ import LangSwitch from "./LangSwitch";
 import panneauFr from "../../assets/panneau-gauche.png";
 import panneauAr from "../../assets/panneau-gauche-ar.png";
 import "./auth.css";
+import BackHome from "./BackHome";
 
 export function LogoBox() {
   return (
@@ -45,7 +46,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="auth-page">
+  
+  <div className="auth-page">
+  
       <section className="auth-brand">
         <img
           className="auth-brand-img"
@@ -55,6 +58,7 @@ export default function LoginPage() {
       </section>
 
       <section className="auth-card">
+        <BackHome />
         <LangSwitch />
 
         <div className="auth-tabs">
