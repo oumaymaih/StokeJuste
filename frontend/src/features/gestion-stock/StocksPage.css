@@ -1,0 +1,42 @@
+
+.stocks-page {max-width:1440px;margin:auto;color:var(--sj-text-body)}
+.stocks-header,.stocks-filtres-bar,.stocks-onglets,.stocks-stat {display:flex;align-items:center;gap:12px}
+.stocks-header {justify-content:space-between;margin-bottom:24px;flex-wrap:wrap}
+.stocks-header h1 {font-size:clamp(24px,3vw,34px);letter-spacing:-.04em}
+.stocks-header p,.stocks-page small {color:#64748b}
+.stocks-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stocks-stat {padding:20px 16px;border:1px solid #e2e8f0;border-radius:16px;background:white}
+.stocks-stat svg {flex:none}
+.stocks-stat strong,.stocks-stat span,.stocks-page small {display:block}
+.stocks-stat strong {font-size:28px;line-height:1.2}
+.stocks-stat span {font-size:13px;color:#374151}
+.stocks-stat-rupture {color:#b42318;background:#fff5f4}
+.stocks-stat-peremption {color:#965600;background:#fffbeb}
+.stocks-stat-total {color:#c2410c;background:#fff7ed}
+.stocks-stat-ok {color:#16704b;background:#f0fdf4}
+.stocks-filtres-bar {padding:14px;background:white;border:1px solid #e2e8f0;border-radius:14px;flex-wrap:wrap}
+.stocks-recherche {flex:2 1 240px;margin:0}
+.stocks-filtre-select {flex-direction:row;align-items:center}
+.stocks-filtre-select select {min-width:0;width:100%}
+.stocks-onglets {margin:18px 0;flex-wrap:wrap;gap:8px}
+.stocks-onglet {display:inline-flex;align-items:center;gap:6px;border:1px solid #e2e8f0;border-radius:24px;background:white;padding:8px 12px;cursor:pointer;color:#475569;font:inherit;font-size:13px}
+.stocks-onglet.actif {background:#fff1e6;border-color:#fb923c;color:#9a3412;font-weight:700}
+.stocks-table-wrapper {overflow:auto;background:white;border:1px solid #e2e8f0;border-radius:16px}
+.stocks-table {width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.stocks-table th {background:#fff7ed;color:#7c4527;font-size:12px;white-space:nowrap}
+.stocks-table th,.stocks-table td {padding:14px 12px;border-bottom:1px solid #f1f5f9}
+.stocks-table tr:last-child td {border:0}
+.stocks-table tbody tr:hover {background:#fffcf8}
+.stocks-produit-thumb {float:left;margin-right:10px;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;overflow:hidden;background:#fff7ed}
+.stocks-produit-thumb img {width:100%;height:100%;object-fit:cover}
+.stocks-col-produit {min-width:185px}
+.stocks-page .sj-badge,.sj-badge-categorie {display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 9px;font-size:12px;white-space:nowrap;background:#f1f5f9}
+.stocks-page .sj-badge-rupture {background:#fff1f2;color:#a51c39}
+.stocks-page .sj-badge-risque {background:#fff7df;color:#875200}
+.stocks-page .sj-badge-ok {background:#eaf8ef;color:#176342}
+.stocks-quantite {font-weight:700}
+.stocks-col-lots summary {cursor:pointer;color:#9a3412}
+.stocks-col-lots details[open] {min-width:190px}
+.stocks-col-lots p {font-size:12px;margin:6px 0}
+@media(max-width:1050px){.stocks-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stocks-stat{padding:12px;gap:6px}.stocks-stat svg{width:18px}.stocks-stat strong{font-size:22px}.stocks-recherche{flex-basis:100%}}

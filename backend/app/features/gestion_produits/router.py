@@ -28,13 +28,18 @@ def ajouter_produit(
     return service.creer_produit(db, data)
 
 
-# 2. Consulter les produits
+# 2. Consulter les produits (actifs et archivés)
 @router.get("/", response_model=list[ProduitResponse])
 def consulter_produits(
     id_commerce: uuid.UUID = Query(...),
+    inclure_archives: bool = Query(False),
     db: Session = Depends(get_db)
 ):
-    return service.lister_produits(db, id_commerce)
+    return service.lister_produits(
+        db,
+        id_commerce,
+        inclure_archives
+    )
 
 
 # 3. Modifier un produit
