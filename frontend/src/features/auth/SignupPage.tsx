@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogoBox } from "./LoginPage";
+import { register } from "./authService";
+import { useLang } from "./i18n";
+import LangSwitch from "./LangSwitch";
+import panneauFr from "../../assets/panneau-gauche.png";
+import panneauAr from "../../assets/panneau-gauche-ar.png";
 import "./auth.css";
 
 type Form = {
@@ -14,14 +18,24 @@ type Form = {
   ville: string;
 };
 
-const TYPES = ["Restaurant", "Supermarché", "Épicerie", "Boulangerie", "Pharmacie", "Autre"];
-const STEPS = ["Informations personnelles", "Informations de l'établissement", "Confirmation"];
+// value = envoyé au backend (français), key = libellé traduit
+const TYPES = [
+  { value: "Restaurant", key: "typeRestaurant" },
+  { value: "Supermarché", key: "typeSuper" },
+  { value: "Épicerie", key: "typeEpicerie" },
+  { value: "Boulangerie", key: "typeBoulangerie" },
+  { value: "Autre", key: "typeAutre" },
+];
+const STEP_KEYS = ["step1", "step2", "step3"];
 
 export default function SignupPage() {
   const navigate = useNavigate();
+  const { lang, t, tErr } = useLang();
   const [step, setStep] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
   const [form, setForm] = useState<Form>({
     nom: "", email: "", telephone: "", motDePasse: "",
     nomCommercial: "", typeCommerce: "Restaurant", adresse: "", ville: "",
@@ -32,17 +46,15 @@ export default function SignupPage() {
 
   const validate = (): string => {
     if (step === 1) {
-      if (!form.nom.trim()) return "Le nom complet est obligatoire.";
-      if (!form.email.includes("@")) return "Adresse e-mail invalide.";
-      if (!/^\d{9}$/.test(form.telephone.replace(/\s/g, "")))
-        return "Téléphone invalide (9 chiffres après +212).";
-      if (form.motDePasse.length < 8)
-        return "Le mot de passe doit contenir au moins 8 caractères.";
+      if (!form.nom.trim()) return t("errName");
+      if (!form.email.includes("@")) return t("errEmail");
+      if (!/^\d{9}$/.test(form.telephone.replace(/\s/g, ""))) return t("errPhone");
+      if (form.motDePasse.length < 8) return t("errPassword");
     }
     if (step === 2) {
-      if (!form.nomCommercial.trim()) return "Le nom commercial est obligatoire.";
-      if (!form.adresse.trim()) return "L'adresse est obligatoire.";
-      if (!form.ville.trim()) return "La ville est obligatoire.";
+      if (!form.nomCommercial.trim()) return t("errShop");
+      if (!form.adresse.trim()) return t("errAddress");
+      if (!form.ville.trim()) return t("errCity");
     }
     return "";
   };
@@ -60,46 +72,90 @@ export default function SignupPage() {
     else setStep(step - 1);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // TODO : appeler POST /api/auth/register quand le backend sera prêt
-    console.log("Inscription", { ...form, telephone: "+212" + form.telephone });
-    navigate("/connexion");
+    if (step < 3) return next();
+
+    setError("");
+    setLoading(true);
+    try {
+      await register({
+        nom_complet: form.nom,
+        email: form.email,
+        telephone: "+212" + form.telephone.replace(/\s/g, ""),
+        mot_de_passe: form.motDePasse,
+        nom_commercial: form.nomCommercial,
+        type_commerce: form.typeCommerce,
+        adresse: form.adresse,
+        ville: form.ville,
+      });
+      setDone(true);
+    } catch (err) {
+      setError(tErr(err instanceof Error ? err.message : t("errGeneric")));
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (done) {
+    return (
+      <div className="auth-page success-page">
+        <section className="success-card">
+          <div className="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
+              strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h3>{t("successTitle")}</h3>
+          <p className="success-text">
+            {t("successWelcome")} <strong>{form.nom}</strong>.<br />
+            {t("successText")}
+          </p>
+
+          <div className="success-recap">
+            <div>
+              <span>{t("recapShop")}</span>
+              <strong>{form.nomCommercial}</strong>
+            </div>
+            <div>
+              <span>{t("recapEmail")}</span>
+              <strong dir="ltr">{form.email}</strong>
+            </div>
+          </div>
+
+          <button className="btn-primary" onClick={() => navigate("/connexion")}>
+            {t("goLogin")}
+          </button>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page signup">
       <section className="auth-brand">
-        <h1 className="auth-logo">
-          <LogoBox />
-          <div>
-            Stock<span>Juste</span>
-          </div>
-        </h1>
-        <p className="auth-slogan">Gérez mieux. Ne gaspillez plus.</p>
-        <h2>
-          Rejoignez notre plateforme et gérez votre commerce{" "}
-          <span className="accent">plus efficacement</span>
-        </h2>
-        <ul>
-          <li>Suivi en temps réel de vos stocks</li>
-          <li>Alertes intelligentes (péremption et rupture)</li>
-          <li>Prévisions de la demande avec l'IA</li>
-        </ul>
+        <img
+          className="auth-brand-img"
+          src={lang === "ar" ? panneauAr : panneauFr}
+          alt="StockJuste"
+        />
       </section>
 
       <section className="auth-card wide">
-        <h3 className="left">Créer un compte commerçant</h3>
-        <p className="auth-sub left">Complétez vos informations pour démarrer</p>
+        <LangSwitch />
+        <h3 className="left">{t("signupTitle")}</h3>
+        <p className="auth-sub left">{t("signupSub")}</p>
 
         <div className="stepper">
-          {STEPS.map((label, i) => {
+          {STEP_KEYS.map((key, i) => {
             const n = i + 1;
             const cls = n === step ? "active" : n < step ? "done" : "";
             return (
-              <div key={label} className={`step ${cls}`}>
+              <div key={key} className={`step ${cls}`}>
                 <div className="dot">{n < step ? "✓" : n}</div>
-                {label}
+                {t(key)}
               </div>
             );
           })}
@@ -107,60 +163,58 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} noValidate>
           {step === 1 && (
-            <>
-              <div className="grid2">
-                <div className="field">
-                  <label className="lbl">Nom complet *</label>
-                  <input placeholder="Votre nom et prénom" value={form.nom} onChange={set("nom")} />
-                </div>
-                <div className="field">
-                  <label className="lbl">Email professionnel *</label>
-                  <input type="email" placeholder="exemple@votrecommerce.ma"
-                    value={form.email} onChange={set("email")} />
-                </div>
-                <div className="field">
-                  <label className="lbl">Téléphone *</label>
-                  <div className="phone">
-                    <span className="prefix">🇲🇦 +212</span>
-                    <input placeholder="6 12 34 56 78" value={form.telephone}
-                      onChange={set("telephone")} />
-                  </div>
-                </div>
-                <div className="field">
-                  <label className="lbl">Mot de passe *</label>
-                  <input type={showPassword ? "text" : "password"} placeholder="Minimum 8 caractères"
-                    value={form.motDePasse} onChange={set("motDePasse")} autoComplete="new-password" />
-                  <button type="button" className="toggle" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? "Masquer" : "Afficher"}
-                  </button>
+            <div className="grid2">
+              <div className="field">
+                <label className="lbl">{t("fullName")}</label>
+                <input placeholder={t("fullNamePh")} value={form.nom} onChange={set("nom")} />
+              </div>
+              <div className="field">
+                <label className="lbl">{t("proEmail")}</label>
+                <input type="email" dir="ltr" placeholder="exemple@votrecommerce.ma"
+                  value={form.email} onChange={set("email")} />
+              </div>
+              <div className="field">
+                <label className="lbl">{t("phone")}</label>
+                <div className="phone" dir="ltr">
+                  <span className="prefix">🇲🇦 +212</span>
+                  <input placeholder="6 12 34 56 78" value={form.telephone}
+                    onChange={set("telephone")} />
                 </div>
               </div>
-            </>
+              <div className="field">
+                <label className="lbl">{t("pwdLabel")}</label>
+                <input type={showPassword ? "text" : "password"} placeholder={t("pwd8")}
+                  value={form.motDePasse} onChange={set("motDePasse")} autoComplete="new-password" />
+                <button type="button" className="toggle" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? t("hide") : t("show")}
+                </button>
+              </div>
+            </div>
           )}
 
           {step === 2 && (
             <>
-              <div className="section-title">🏪 Informations de votre établissement</div>
+              <div className="section-title">{t("shopInfo")}</div>
               <div className="grid2">
                 <div className="field">
-                  <label className="lbl">Nom commercial *</label>
-                  <input placeholder="Mon Restaurant" value={form.nomCommercial}
+                  <label className="lbl">{t("shopName")}</label>
+                  <input placeholder={t("shopNamePh")} value={form.nomCommercial}
                     onChange={set("nomCommercial")} />
                 </div>
                 <div className="field">
-                  <label className="lbl">Type de commerce *</label>
+                  <label className="lbl">{t("shopType")}</label>
                   <select value={form.typeCommerce} onChange={set("typeCommerce")}>
-                    {TYPES.map((t) => <option key={t}>{t}</option>)}
+                    {TYPES.map((x) => <option key={x.value} value={x.value}>{t(x.key)}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label className="lbl">Adresse *</label>
-                  <input placeholder="123 Rue Principale, Casablanca" value={form.adresse}
+                  <label className="lbl">{t("address")}</label>
+                  <input placeholder={t("addressPh")} value={form.adresse}
                     onChange={set("adresse")} />
                 </div>
                 <div className="field">
-                  <label className="lbl">Ville *</label>
-                  <input placeholder="Casablanca" value={form.ville} onChange={set("ville")} />
+                  <label className="lbl">{t("city")}</label>
+                  <input placeholder={t("cityPh")} value={form.ville} onChange={set("ville")} />
                 </div>
               </div>
             </>
@@ -168,13 +222,13 @@ export default function SignupPage() {
 
           {step === 3 && (
             <>
-              <div className="section-title">Vérifiez vos informations</div>
+              <div className="section-title">{t("checkInfo")}</div>
               <dl className="summary">
-                <dt>Nom complet</dt><dd>{form.nom}</dd>
-                <dt>Email</dt><dd>{form.email}</dd>
-                <dt>Téléphone</dt><dd>+212 {form.telephone}</dd>
-                <dt>Établissement</dt><dd>{form.nomCommercial} ({form.typeCommerce})</dd>
-                <dt>Adresse</dt><dd>{form.adresse}, {form.ville}</dd>
+                <dt>{t("sumName")}</dt><dd>{form.nom}</dd>
+                <dt>{t("sumEmail")}</dt><dd dir="ltr">{form.email}</dd>
+                <dt>{t("sumPhone")}</dt><dd dir="ltr">+212 {form.telephone}</dd>
+                <dt>{t("sumShop")}</dt><dd>{form.nomCommercial} ({form.typeCommerce})</dd>
+                <dt>{t("sumAddress")}</dt><dd>{form.adresse}, {form.ville}</dd>
               </dl>
             </>
           )}
@@ -183,18 +237,20 @@ export default function SignupPage() {
 
           <div className="actions">
             <button type="button" className="btn-outline" onClick={back}>
-              {step === 1 ? "Annuler" : "Retour"}
+              {step === 1 ? t("cancel") : t("back")}
             </button>
             {step < 3 ? (
-              <button type="button" className="btn-primary" onClick={next}>Suivant →</button>
+              <button type="button" className="btn-primary" onClick={next}>{t("next")}</button>
             ) : (
-              <button type="submit" className="btn-primary">Créer mon compte</button>
+              <button type="submit" className="btn-primary" disabled={loading}>
+                {loading ? t("creating") : t("create")}
+              </button>
             )}
           </div>
         </form>
 
         <p className="bottom">
-          Vous avez déjà un compte ? <Link className="link" to="/connexion">Se connecter</Link>
+          {t("haveAccount")} <Link className="link" to="/connexion">{t("login")}</Link>
         </p>
       </section>
     </div>

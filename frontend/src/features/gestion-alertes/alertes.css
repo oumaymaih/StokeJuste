@@ -1,0 +1,32 @@
+.al-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.al-head h1 { margin: 0 0 4px; font-size: 1.7rem; color: #000; }
+.al-head p { margin: 0; color: #64748b; }
+.al-refresh { border: 1.5px solid #f97316; background: #fff; color: #f97316; font-weight: 600;
+  padding: 10px 18px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.al-refresh:disabled { opacity: .5; cursor: wait; }
+
+.al-tools { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.al-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.al-tabs button { border: 1px solid #f1e4d8; background: #fff; color: #334155; padding: 9px 14px;
+  border-radius: 24px; cursor: pointer; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+.al-tabs button em { font-style: normal; background: #f4f5f7; border-radius: 10px; padding: 1px 8px; font-size: .78rem; }
+.al-tabs button.on { background: #f97316; color: #fff; border-color: #f97316; font-weight: 600; }
+.al-tabs button.on em { background: rgba(255,255,255,.25); color: #fff; }
+.al-search { min-width: 260px; flex: 1; max-width: 380px; padding: 10px 14px; border: 1px solid #f1e4d8;
+  border-radius: 12px; background: #fff; font-size: .92rem; color: #1e2a44; }
+.al-search:focus { outline: 2px solid #fdba74; border-color: #f97316; }
+
+.al-row { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid #f6ede4; }
+.al-row:last-child { border-bottom: none; }
+.al-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.al-main b { color: #000; }
+.al-main small, .al-qty small { color: #64748b; }
+.al-qty { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; text-align: end; }
+.al-qty span { font-size: .75rem; color: #64748b; }
+.al-qty b { color: #000; }
+
+@media (max-width: 700px) {
+  .al-row { flex-wrap: wrap; }
+  .al-qty { align-items: flex-start; text-align: start; min-width: 0; }
+  .al-search { max-width: none; width: 100%; }
+}
