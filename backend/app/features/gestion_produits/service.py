@@ -41,15 +41,27 @@ def creer_produit(db: Session, data: ProduitCreate):
 
 
 # 2. Consulter les produits d'un commerce
-def lister_produits(db: Session, id_commerce: uuid.UUID):
-    return db.scalars(
-        select(Produit)
-        .where(
-            Produit.id_commerce == id_commerce,
+
+def lister_produits(
+    db: Session,
+    id_commerce: uuid.UUID,
+    inclure_archives: bool = False
+):
+    requete = select(Produit).where(
+        Produit.id_commerce == id_commerce
+    )
+
+    if not inclure_archives:
+        requete = requete.where(
             Produit.est_actif.is_(True)
         )
-        .order_by(Produit.date_ajout.desc())
-    ).all()
+
+    requete = requete.order_by(
+        Produit.date_ajout.desc()
+    )
+
+    return db.scalars(requete).all()
+
 
 
 # 3. Modifier un produit

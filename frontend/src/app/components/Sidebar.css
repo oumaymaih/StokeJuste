@@ -1,0 +1,141 @@
+
+.sj-sidebar {
+  width: 255px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 30px 16px 20px;
+  background: #ffffff;
+  border-right: 1px solid #ffedd5;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.sj-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 12px 38px;
+}
+
+.sj-brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  box-shadow: 0 5px 14px #f9731640;
+}
+
+.sj-brand-name {
+  font-size: 23px;
+  font-weight: 800;
+  color: #172033;
+  letter-spacing: -1px;
+}
+
+.sj-brand-name span {
+  color: #f97316;
+}
+
+.sj-sidebar-label {
+  padding: 0 15px;
+  margin-bottom: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #9ca3af;
+}
+
+.sj-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sj-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  color: #64748b;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sj-sidebar-link:hover {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.sj-sidebar-link.sj-active {
+  background: linear-gradient(100deg, #fff0dc, #fff7ed);
+  color: #ea580c;
+  box-shadow: inset 3px 0 0 #f97316;
+}
+
+.sj-sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 9px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.sj-store-avatar {
+  width: 40px;
+  height: 40px;
+  background: #ffedd5;
+  color: #ea580c;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sj-sidebar-footer strong {
+  display: block;
+  font-size: 12px;
+  color: #1f2937;
+}
+
+.sj-sidebar-footer small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+@media (max-width: 850px) {
+  .sj-sidebar {
+    width: 75px;
+    padding: 24px 10px;
+  }
+
+  .sj-brand {
+    justify-content: center;
+    padding: 0 0 35px;
+  }
+
+  .sj-brand-name,
+  .sj-sidebar-label,
+  .sj-sidebar-link span,
+  .sj-sidebar-footer {
+    display: none;
+  }
+
+  .sj-sidebar-link {
+    justify-content: center;
+    padding: 15px;
+  }
+}
