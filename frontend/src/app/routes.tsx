@@ -1,3 +1,4 @@
+
 import { Route, Routes } from "react-router-dom";
 
 // ==================== AUTHENTIFICATION ====================
@@ -26,6 +27,9 @@ import StocksPage from "../features/gestion-stock/StocksPage";
 
 // ==================== GESTION DES VENTES ====================
 import VentesPage from "../features/gestion-ventes/VentesPage";
+
+// ==================== PRÉDICTION DES VENTES ====================
+import PredictionPage from "../features/prediction/PredictionPage";
 
 // ==================== COMPONENTS ====================
 import Sidebar from "./components/Sidebar";
@@ -258,16 +262,13 @@ export default function AppRoutes() {
           }
         />
 
-        {/* ==================== PRÉVISIONS ==================== */}
+        {/* ==================== PRÉDICTION DES VENTES ==================== */}
 
         <Route
           path="/prediction"
           element={
             <ProtectedRoute>
-              <PlaceholderPage
-                titre="Prévisions"
-                description="Ce module est en cours de développement. Il offrira des prévisions intelligentes basées sur vos données de ventes."
-              />
+              <PredictionPage />
             </ProtectedRoute>
           }
         />
