@@ -1,6 +1,9 @@
 
-const API_URL =
-  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = (
+  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000"
+).replace(/\/+$/, "").replace(/\/api$/, "");
+
+const API_PRODUITS = `${API_URL}/api/produits`;
 
 export interface Produit {
   id_produit: string;
@@ -16,20 +19,37 @@ export interface Produit {
   est_actif: boolean;
 }
 
+async function lireErreur(response: Response, message: string): Promise<string> {
+  const erreur = await response.json().catch(() => null);
+
+  if (typeof erreur?.detail === "string") {
+    return erreur.detail;
+  }
+
+  if (erreur?.detail) {
+    return JSON.stringify(erreur.detail);
+  }
+
+  return message;
+}
+
 export async function getProduits(
   idCommerce: string
 ): Promise<Produit[]> {
-  const response = await fetch(
-    `${API_URL}/api/produits/?id_commerce=${encodeURIComponent(idCommerce)}&inclure_archives=true`
-  );
+  const url = `${API_PRODUITS}/?id_commerce=${encodeURIComponent(
+    idCommerce
+  )}&inclure_archives=true`;
+
+  const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("Impossible de charger les produits");
+    throw new Error(
+      await lireErreur(response, "Impossible de charger les produits.")
+    );
   }
 
   return response.json();
 }
-
 
 export interface ProduitCreate {
   id_commerce: string;
@@ -46,7 +66,7 @@ export interface ProduitCreate {
 export async function ajouterProduit(
   data: ProduitCreate
 ): Promise<Produit> {
-  const response = await fetch(`${API_URL}/api/produits/`, {
+  const response = await fetch(`${API_PRODUITS}/`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -55,14 +75,8 @@ export async function ajouterProduit(
   });
 
   if (!response.ok) {
-    const erreur = await response.json().catch(() => null);
-
     throw new Error(
-      erreur?.detail
-        ? typeof erreur.detail === "string"
-          ? erreur.detail
-          : JSON.stringify(erreur.detail)
-        : "Impossible d'ajouter le produit."
+      await lireErreur(response, "Impossible d'ajouter le produit.")
     );
   }
 
@@ -84,24 +98,21 @@ export async function modifierProduit(
   idCommerce: string,
   data: ProduitUpdate
 ): Promise<Produit> {
-  const response = await fetch(
-    `${API_URL}/api/produits/${encodeURIComponent(idProduit)}?id_commerce=${encodeURIComponent(idCommerce)}`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    }
-  );
+  const url = `${API_PRODUITS}/${encodeURIComponent(
+    idProduit
+  )}?id_commerce=${encodeURIComponent(idCommerce)}`;
+
+  const response = await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
 
   if (!response.ok) {
-    const erreur = await response.json().catch(() => null);
-
     throw new Error(
-      typeof erreur?.detail === "string"
-        ? erreur.detail
-        : "Impossible de modifier le produit."
+      await lireErreur(response, "Impossible de modifier le produit.")
     );
   }
 
@@ -112,21 +123,17 @@ export async function archiverProduit(
   idProduit: string,
   idCommerce: string
 ): Promise<void> {
-  const response = await fetch(
-    `${API_URL}/api/produits/${encodeURIComponent(idProduit)}?id_commerce=${encodeURIComponent(idCommerce)}`,
-    {
-      method: "DELETE",
-    }
-  );
+  const url = `${API_PRODUITS}/${encodeURIComponent(
+    idProduit
+  )}?id_commerce=${encodeURIComponent(idCommerce)}`;
+
+  const response = await fetch(url, {
+    method: "DELETE",
+  });
 
   if (!response.ok) {
-    const erreur = await response.json().catch(() => null);
-
     throw new Error(
-      typeof erreur?.detail === "string"
-        ? erreur.detail
-        : "Impossible d'archiver le produit."
+      await lireErreur(response, "Impossible d'archiver le produit.")
     );
   }
 }
-

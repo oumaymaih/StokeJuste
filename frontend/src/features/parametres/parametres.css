@@ -1,0 +1,23 @@
+.st-head { margin-bottom: 20px; }
+.st-head h1 { margin: 0 0 4px; font-size: 1.7rem; color: #000; }
+.st-head p { margin: 0; color: #64748b; }
+
+.st-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+.st-card { display: flex; flex-direction: column; gap: 14px; }
+.st-card h3 { margin: 0 0 2px; font-size: 1.05rem; color: #000; }
+.st-card label, .st-field { display: flex; flex-direction: column; gap: 6px; font-size: .86rem; font-weight: 600; color: #334155; }
+.st-card input, .st-card select {
+  padding: 11px 13px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: .94rem;
+  background: #fff; color: #1e2a44; font-weight: 400; width: 100%;
+}
+.st-card input:focus, .st-card select:focus { outline: 2px solid #fdba74; border-color: #f97316; }
+.st-card input:disabled, .st-card select:disabled { background: #f4f5f7; color: #64748b; }
+.st-card small { font-weight: 400; color: #64748b; }
+.st-btn { width: auto; align-self: flex-start; padding: 11px 28px; }
+.st-ok { margin: 0; color: #15803d; background: #dcfce7; padding: 9px 12px; border-radius: 10px; font-size: .88rem; }
+.st-err { margin: 0; color: #dc2626; background: #fee2e2; padding: 9px 12px; border-radius: 10px; font-size: .88rem; }
+.st-lang { display: flex; gap: 8px; }
+.st-lang button { border: 1px solid #e5e7eb; background: #fff; padding: 9px 18px; border-radius: 10px; cursor: pointer; color: #334155; }
+.st-lang button.on { background: #f97316; color: #fff; border-color: #f97316; font-weight: 600; }
+
+@media (max-width: 900px) { .st-grid { grid-template-columns: 1fr; } }
