@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8001/api/prediction";
+const API_URL = "http://127.0.0.1:8000/api/prediction";
 
 // ==================================================
 // 1. TYPES DES DONNEES
@@ -33,8 +33,6 @@ export interface PredictionRequest {
     promotion: number;
     nombre_lots: number;
     duree_vie_jours: number;
-
-    // Nouvelle information saisie par le commerçant
     stock_disponible: number;
 }
 
@@ -47,7 +45,6 @@ export interface PredictionResponse {
 
     quantite_predite: number;
 
-    // Informations de recommandation de commande
     stock_disponible: number;
     quantite_a_commander: number;
 
@@ -73,7 +70,6 @@ export interface HistoriquePrediction {
 
     quantite_predite: number;
 
-    // Les anciennes prédictions peuvent contenir NULL
     stock_disponible: number | null;
     quantite_a_commander: number | null;
 
@@ -109,7 +105,7 @@ async function requete<T>(
         );
     } catch {
         throw new Error(
-            "Impossible de contacter le backend. Vérifiez que FastAPI est lancé sur le port 8001."
+            "Impossible de contacter le backend. Vérifiez que FastAPI est lancé sur le port 8000."
         );
     }
 

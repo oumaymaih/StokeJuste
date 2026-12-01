@@ -34,7 +34,7 @@ const MENU = [
   { to: "/stocks", icon: "layers", key: "menuStocks" },
   { to: "/peremption", icon: "calendar", key: "menuExpiry" },
   { to: "/alertes", icon: "bell", key: "menuAlerts" },
-  { to: "/previsions", icon: "trend", key: "menuForecast" },
+  { to: "/prediction", icon: "trend", key: "menuForecast" },
   { to: "/assistant", icon: "bot", key: "menuAssistant" },
   { to: "/parametres", icon: "gear", key: "menuSettings" },
 ];
