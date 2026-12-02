@@ -1,5 +1,5 @@
-const API_URL: string =
-  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api";
+const BASE_URL: string = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = BASE_URL.replace(/\/+$/, "").replace(/\/api$/, "") + "/api";
 
 const TOKEN_KEY = "stockjuste_token";
 const NAME_KEY = "stockjuste_nom";

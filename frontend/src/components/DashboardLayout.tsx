@@ -9,6 +9,8 @@ const ICONS: Record<string, string> = {
   home: "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
   box: "M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
   layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  cart: "M3 3h2l3 12h11l2-8H6M9 20h.01M18 20h.01",
+  report: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h4",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
   trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
@@ -32,10 +34,12 @@ const MENU = [
   { to: "/tableau-de-bord", icon: "home", key: "menuDashboard" },
   { to: "/produits", icon: "box", key: "menuProducts" },
   { to: "/stocks", icon: "layers", key: "menuStocks" },
+  { to: "/ventes", icon: "cart", key: "menuSales" },
   { to: "/peremption", icon: "calendar", key: "menuExpiry" },
   { to: "/alertes", icon: "bell", key: "menuAlerts" },
   { to: "/prediction", icon: "trend", key: "menuForecast" },
   { to: "/assistant", icon: "bot", key: "menuAssistant" },
+  { to: "/rapports", icon: "report", key: "menuReports" },
   { to: "/parametres", icon: "gear", key: "menuSettings" },
 ];
 

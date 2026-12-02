@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import DashboardLayout from "../../components/DashboardLayout";
 
 import {
     getProduits,
@@ -642,7 +642,8 @@ export default function PredictionPage() {
 
     return (
 
-        <main className="sj-prediction">
+        <DashboardLayout>
+        <div className="sj-prediction">
 
             <div className="sj-container">
 
@@ -655,21 +656,7 @@ export default function PredictionPage() {
                     aria-label="Navigation du module"
                 >
 
-                    <span className="sj-brand">
-                        StockJuste
-                        <span className="sj-brand-dot">.</span>
-                    </span>
-
                     <div className="sj-nav-links">
-
-                        {/* RETOUR A L'ACCUEIL */}
-
-                        <Link
-                            to="/tableau-de-bord"
-                            className="sj-home-link"
-                        >
-                            Retour à l'accueil
-                        </Link>
 
                         {/* ONGLET PREDICTION */}
 
@@ -2208,7 +2195,8 @@ export default function PredictionPage() {
 
             </div>
 
-        </main>
+        </div>
+        </DashboardLayout>
 
     );
 }

@@ -7,6 +7,10 @@ import "./alertes.css";
 
 type Filter = "all" | "perime" | "peremption" | "stock_faible";
 
+function lireFiltre(value: string | null): Filter {
+  return value === "perime" || value === "peremption" || value === "stock_faible" ? value : "all";
+}
+
 function fmt(n: number, locale: string) {
   return new Intl.NumberFormat(locale).format(Math.round(n * 100) / 100);
 }
@@ -18,11 +22,12 @@ export default function AlertsPage() {
   const [data, setData] = useState<AlertsResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>(() => lireFiltre(params.get("filtre")));
   const [q, setQ] = useState(params.get("q") ?? "");
 
   useEffect(() => {
     setQ(params.get("q") ?? "");
+    setFilter(lireFiltre(params.get("filtre")));
   }, [params]);
 
   const load = useCallback(() => {
