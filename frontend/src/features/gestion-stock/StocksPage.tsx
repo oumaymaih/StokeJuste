@@ -14,7 +14,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import Sidebar from "../../app/components/Sidebar";
+import DashboardLayout from "../../components/DashboardLayout";
 
 import {
   getProduitsAvecStock,
@@ -382,10 +382,7 @@ export default function StocksPage() {
   // ==============================
 
   return (
-    <div className="sj-layout">
-      <Sidebar />
-
-      <main className="sj-main">
+    <DashboardLayout>
         <div className="stocks-page">
 
           {/* EN-TETE */}
@@ -776,7 +773,6 @@ export default function StocksPage() {
             </>
           )}
         </div>
-      </main>
-    </div>
+      </DashboardLayout>
   );
 }

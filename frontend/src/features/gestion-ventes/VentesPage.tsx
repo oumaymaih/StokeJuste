@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState, Fragment } from "react";
 import {
   RefreshCw,
@@ -8,7 +8,7 @@ import {
   CircleX,
 } from "lucide-react";
 
-import Sidebar from "../../app/components/Sidebar";
+import DashboardLayout from "../../components/DashboardLayout";
 import { getProduits } from "../gestion-produits/produitsApi";
 import "./VentesPage.css";
 
@@ -193,10 +193,7 @@ export default function VentesPage() {
   }
 
   return (
-    <div className="sj-layout">
-      <Sidebar />
-
-      <main className="sj-main">
+    <DashboardLayout>
         <div className="ventes-page">
           <header>
             <div>
@@ -521,7 +518,6 @@ export default function VentesPage() {
             </>
           )}
         </div>
-      </main>
-    </div>
+      </DashboardLayout>
   );
 }

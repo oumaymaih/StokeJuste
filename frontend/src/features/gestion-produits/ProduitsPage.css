@@ -1,9 +1,6 @@
-
 /* =========================================
    STOCKJUSTE - AFFICHAGE GRILLE / LISTE
    ========================================= */
-
-/* Barre d'affichage */
 
 .sj-affichage-toolbar {
   display: flex;
@@ -53,6 +50,46 @@
 }
 
 /* =========================================
+   PHOTOS DES PRODUITS
+   ========================================= */
+
+.produit-carte .produit-image {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 16px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.produit-carte .produit-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.produit-carte:hover .produit-image img {
+  transform: scale(1.04);
+}
+
+/* Produit sans photo */
+
+.produit-carte .produit-image span {
+  font-size: 48px;
+  opacity: 0.6;
+}
+
+/* =========================================
    INFORMATIONS PRODUITS
    ========================================= */
 
@@ -85,8 +122,6 @@
   gap: 12px;
 }
 
-/* Carte produit en mode liste */
-
 .sj-mode-liste .produit-carte {
   display: grid;
   grid-template-columns: 100px minmax(150px, 1fr) auto 150px;
@@ -96,13 +131,19 @@
   border-radius: 16px;
 }
 
-/* Image */
+/* Photo en mode liste */
 
-.sj-mode-liste .produit-image {
+.sj-mode-liste .produit-carte .produit-image {
   width: 100px;
   height: 90px;
   margin: 0;
+  padding: 8px;
+  border: 1px solid #f1f5f9;
   border-radius: 12px;
+}
+
+.sj-mode-liste .produit-image img {
+  object-fit: contain;
 }
 
 .sj-mode-liste .produit-image span {
@@ -242,6 +283,11 @@
     flex-wrap: wrap;
   }
 
+  .produit-carte .produit-image {
+    height: 150px;
+    padding: 12px;
+  }
+
   .sj-mode-liste .produit-carte {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -255,7 +301,7 @@
     grid-row: auto;
   }
 
-  .sj-mode-liste .produit-image {
+  .sj-mode-liste .produit-carte .produit-image {
     width: 100%;
     height: 145px;
   }
