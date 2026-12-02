@@ -1,11 +1,23 @@
+# Frontend
 node_modules/
 dist/
 
+# Python
 .venv/
 __pycache__/
 *.py[cod]
 
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 *.local
+
+# Assistant - local generated files
+/backend/reports_local/*
+!/backend/reports_local/validation_sources.json
+
+# Backups and caches
+*.bak
+.cache/
+.pytest_cache/

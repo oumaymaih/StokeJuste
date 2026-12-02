@@ -18,3 +18,22 @@ numpy
 scikit-learn
 xgboost==3.4.1
 joblib
+
+
+# StockJuste Copilot - AI & Agentic RAG
+langchain==1.5.2
+langgraph==1.2.25
+langchain-groq==1.2.1
+sentence-transformers==6.3.0
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+networkx==3.7
+pypdf==7.2.0
+langsmith==0.16.3
+pytest==9.2.0
+
+# OpenTelemetry compatibility
+opentelemetry-exporter-otlp-proto-http==1.45.3
+
+fonttools==4.69.1
+pdfplumber==0.11.11
