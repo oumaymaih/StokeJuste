@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import DashboardLayout from "../../components/DashboardLayout";
 import { useLang } from "../auth/i18n";
 import { fetchAlerts, type AlertRow, type AlertsResponse } from "./alertesApi";
+import ContextualAlertLink from "../assistant/components/ContextualAlertLink";
 import "./alertes.css";
+import "../assistant/AlertAdvice.css";
 
 type Filter = "all" | "perime" | "peremption" | "stock_faible";
 
@@ -19,6 +21,8 @@ export default function AlertsPage() {
   const { lang, t, tErr } = useLang();
   const locale = lang === "ar" ? "ar-MA" : "fr-FR";
   const [params] = useSearchParams();
+  const [monCommerce, setMonCommerce] = useState(params.get("vue") === "mon-commerce");
+  const requestId = useRef(0);
   const [data, setData] = useState<AlertsResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -31,15 +35,27 @@ export default function AlertsPage() {
   }, [params]);
 
   const load = useCallback(() => {
+    const id = ++requestId.current;
     setLoading(true);
     setError("");
-    fetchAlerts()
-      .then(setData)
-      .catch((e) => setError(tErr(e instanceof Error ? e.message : t("errLoad"))))
-      .finally(() => setLoading(false));
-  }, [t, tErr]);
+    fetchAlerts(monCommerce)
+      .then((result) => { if (id === requestId.current) setData(result); })
+      .catch((e) => { if (id === requestId.current) setError(tErr(e instanceof Error ? e.message : t("errLoad"))); })
+      .finally(() => { if (id === requestId.current) setLoading(false); });
+  }, [t, tErr, monCommerce]);
 
-  useEffect(load, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    load();
+    return () => { requestId.current += 1; };
+  }, [monCommerce]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function changerVue() {
+    requestId.current += 1;
+    setData(null);
+    setError("");
+    setLoading(true);
+    setMonCommerce(value => !value);
+  }
 
   const rep = (key: string, n: number) => t(key).replace("{n}", String(n));
 
@@ -88,6 +104,11 @@ export default function AlertsPage() {
         </button>
       </div>
 
+      <div className="al-ai-scope">
+        <div><strong>{monCommerce ? (lang === "ar" ? "تنبيهات متجري" : "Mes alertes") : (lang === "ar" ? "العرض المعتاد" : "Vue habituelle")}</strong>
+          <p>{monCommerce ? (lang === "ar" ? "النصيحة متاحة للدفعات المنتهية أو التي تنتهي خلال 7 أيام." : "Conseil disponible pour les lots périmés ou à échéance dans les 7 jours.") : (lang === "ar" ? "اعرض تنبيهات متجرك لاستخدام المساعد." : "Ouvrez les alertes de votre commerce pour bénéficier du conseil personnalisé.")}</p></div>
+        <button type="button" className="al-ai-scope-button" onClick={changerVue}>{monCommerce ? (lang === "ar" ? "العودة إلى العرض المعتاد" : "Vue habituelle") : (lang === "ar" ? "تنبيهات متجري" : "Mes alertes pour le Copilote")}</button>
+      </div>
       <div className="al-tools">
         <div className="al-tabs">
           {tabs.map((x) => (
@@ -135,6 +156,7 @@ export default function AlertsPage() {
                   </div>
 
                   <span className={`badge ${d.cls}`}>{d.label}</span>
+                  {monCommerce && <ContextualAlertLink alert={a} lang={lang} />}
                 </div>
               );
             })

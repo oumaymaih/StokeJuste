@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -5,6 +7,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.db.session import get_db
 from app.features.auth.router import get_current_user
+from app.features.assistant.api_security import commerce_authentifie
+from app.features.assistant.database import get_readonly_session
 
 router = APIRouter(prefix="/alertes", tags=["Alertes"])
 
@@ -18,6 +22,20 @@ def lister_alertes(
     id_commerce = settings.DEMO_COMMERCE_ID or user.get("id_commerce")
     if not id_commerce:
         raise HTTPException(400, "Aucun commerce associé à ce compte.")
+    return _lister_alertes(jours, id_commerce, db)
+
+
+@router.get("/mon-commerce")
+def lister_mes_alertes(
+    jours: int = Query(7, ge=1, le=90),
+    id_commerce: UUID = Depends(commerce_authentifie),
+):
+    """Vue personnelle : JWT + appartenance SQL, aucune identité fournie par le client."""
+    with get_readonly_session() as db:
+        return _lister_alertes(jours, str(id_commerce), db, inclure_contexte=True)
+
+
+def _lister_alertes(jours, id_commerce, db, *, inclure_contexte=False):
     p = {"c": id_commerce, "j": jours}
 
     stock_faible = db.execute(
@@ -41,7 +59,8 @@ def lister_alertes(
     lots = db.execute(
         text(
             """
-            SELECT pr.nom_produit AS produit, pr.categorie AS categorie,
+            SELECT pr.id_produit AS id_produit, l.id_lot AS id_lot,
+                   pr.nom_produit AS produit, pr.categorie AS categorie,
                    l.numero_lot AS lot, l.quantite_restante AS quantite,
                    l.date_peremption AS date_peremption,
                    (l.date_peremption - CURRENT_DATE) AS jours
@@ -62,6 +81,7 @@ def lister_alertes(
         items.append(
             {
                 "type": "perime" if j < 0 else "peremption",
+                **({"id_produit": str(r.id_produit), "id_lot": str(r.id_lot)} if inclure_contexte else {}),
                 "produit": r.produit,
                 "categorie": r.categorie,
                 "lot": r.lot,

@@ -11,6 +11,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from .agent.agent_state import AgentState, DemandeAgent, Mode, Route, ETAPES, creer_etat
 
 
+from .diagnostic_public import DiagnosticPublic, projeter_diagnostic
+
+
 class ChatRequest(DemandeAgent):
     """Même contrat que l'agent : aucune identité commerce fournie par le client.
     L'historique est accepté mais non exploité par le workflow actuel.
@@ -59,8 +62,12 @@ class ChatResponse(PublicModel):
     securite_certifiee: Literal[False] = False
     autorisation_vente_ou_don: Literal[False] = False
 
+    diagnostic: DiagnosticPublic | None = None
+
     @model_validator(mode='after')
     def coherence(self):
+        if self.diagnostic is not None and (self.mode != 'diagnostic_intelligent' or self.route != 'metier' or self.statut == 'erreur'):
+            raise ValueError('Diagnostic hors du mode autorisé.')
         ids = [s.strategie_id for s in self.strategies_proposees]
         refs = [r.source_id for r in self.references]
         if len(ids) != len(set(ids)) or len(refs) != len(set(refs)) or set(ids) != set(refs):
@@ -118,7 +125,7 @@ def construire_reponse(state: AgentState) -> ChatResponse:
     return ChatResponse(id_requete=state['id_requete'], mode=state['mode'], route=state['route'],
                         statut=statut, reponse=state['reponse'], strategies_proposees=strategies,
                         references=refs, vigilance_a_verifier=vigilance,
-                        suspendre_pistes_commerciales=suspend)
+                        suspendre_pistes_commerciales=suspend, diagnostic=projeter_diagnostic(state))
 
 
 def verifier():

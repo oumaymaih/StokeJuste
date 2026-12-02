@@ -31,6 +31,9 @@ import VentesPage from "../features/gestion-ventes/VentesPage";
 // ==================== PRÉDICTION DES VENTES ====================
 import PredictionPage from "../features/prediction/PredictionPage";
 
+// ==================== ASSISTANT INTELLIGENT ====================
+import AssistantPage from "../features/assistant/AssistantPage";
+
 // ==================== COMPONENTS ====================
 import DashboardLayout from "../components/DashboardLayout";
 
@@ -212,11 +215,15 @@ export default function AppRoutes() {
           }
         />
 
+{/* ==================== ASSISTANT INTELLIGENT ==================== */}
+
         <Route
           path="/assistant"
           element={
             <ProtectedRoute>
-              <PlaceholderPage titre="Assistant intelligent" description="Ce module n'est pas encore intégré dans cette version." />
+              <DashboardLayout>
+                <AssistantPage />
+              </DashboardLayout>
             </ProtectedRoute>
           }
         />

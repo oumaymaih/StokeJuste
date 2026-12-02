@@ -10,6 +10,8 @@ export type AlertRow = {
   quantite: number;
   urgent: boolean;
   lot?: string | null;
+  id_produit?: string;
+  id_lot?: string;
   date_peremption?: string;
   jours?: number;
   seuil?: number;
@@ -20,6 +22,7 @@ export type AlertsResponse = {
   items: AlertRow[];
 };
 
-export function fetchAlerts() {
-  return apiFetch<AlertsResponse>(`/alertes?jours=${getAlertDays()}`);
+export function fetchAlerts(monCommerce = false) {
+  const path = monCommerce ? "/alertes/mon-commerce" : "/alertes";
+  return apiFetch<AlertsResponse>(`${path}?jours=${getAlertDays()}`);
 }

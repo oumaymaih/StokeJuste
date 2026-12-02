@@ -1,0 +1,7 @@
+.al-ai-scope {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;margin:0 0 16px;background:#fffaf5;border:1px solid #fed7aa;border-radius:12px;color:#334155}
+.al-ai-scope strong {font-size:14px;color:#9a3412}
+.al-ai-scope p {font-size:12px;line-height:1.5;margin:3px 0 0;color:#64748b}
+.al-ai-scope-button,.al-ai-advice {display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#c2410c;border:1px solid #fdba74;background:#fff;border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
+.al-ai-scope-button:hover,.al-ai-advice:hover {background:#ffedd5;border-color:#f97316;color:#9a3412}
+.al-ai-scope-button:focus-visible,.al-ai-advice:focus-visible {outline:2px solid #ea580c;outline-offset:2px}
+@media(max-width:700px){.al-ai-scope{align-items:flex-start;flex-direction:column}.al-ai-advice{white-space:normal}}
