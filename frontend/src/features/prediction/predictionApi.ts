@@ -1,4 +1,5 @@
-const API_URL = "http://127.0.0.1:8000/api/prediction";
+const BASE_URL: string = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = BASE_URL.replace(/\/+$/, "").replace(/\/api$/, "") + "/api/prediction";
 
 // ==================================================
 // 1. TYPES DES DONNEES

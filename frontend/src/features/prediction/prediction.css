@@ -19,13 +19,12 @@
         0 12px 35px rgba(0, 0, 0, 0.13),
         inset 0 1px 1px rgba(255, 255, 255, 0.90);
 
-    min-height: 100vh;
+    min-height: 100%;
 
-    width: 100vw;
+    width: 100%;
     max-width: none;
 
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    margin: 0;
 
     padding: 20px 32px 10px;
 
@@ -53,22 +52,19 @@
 
     background-repeat: no-repeat;
 
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     color-scheme: light;
 }
 
 
-.sj-prediction,
-.sj-prediction * {
+.sj-prediction, .sj-prediction * {
 
     box-sizing: border-box;
 }
 
 
-.sj-prediction button,
-.sj-prediction input,
-.sj-prediction select {
+.sj-prediction button, .sj-prediction input, .sj-prediction select {
 
     font: inherit;
 }
@@ -88,7 +84,7 @@
 }
 
 
-.sj-container {
+:where(.sj-prediction) .sj-container {
 
     width: 100%;
 
@@ -104,7 +100,7 @@
    2. BARRE DE NAVIGATION PERSISTANTE
    ================================================== */
 
-.sj-tabs {
+:where(.sj-prediction) .sj-tabs {
 
     position: sticky;
 
@@ -144,7 +140,7 @@
 }
 
 
-.sj-brand {
+:where(.sj-prediction) .sj-brand {
 
     display: inline-block;
 
@@ -160,7 +156,7 @@
 }
 
 
-.sj-brand-dot {
+:where(.sj-prediction) .sj-brand-dot {
 
     color: var(--sj-orange);
 
@@ -170,7 +166,7 @@
 }
 
 
-.sj-nav-links {
+:where(.sj-prediction) .sj-nav-links {
 
     display: flex;
 
@@ -186,7 +182,7 @@
 }
 
 
-.sj-tab {
+:where(.sj-prediction) .sj-tab {
 
     min-width: 145px;
 
@@ -215,7 +211,7 @@
 }
 
 
-.sj-tab:hover {
+:where(.sj-prediction) .sj-tab:hover {
 
     background: rgba(255, 255, 255, 0.90);
 
@@ -223,7 +219,7 @@
 }
 
 
-.sj-tab.active {
+:where(.sj-prediction) .sj-tab.active {
 
     background: linear-gradient(
         135deg,
@@ -243,7 +239,7 @@
    3. EN-TETE DE LA PAGE
    ================================================== */
 
-.sj-header {
+:where(.sj-prediction) .sj-header {
 
     margin: 0 0 28px;
 
@@ -251,7 +247,7 @@
 }
 
 
-.sj-eyebrow {
+:where(.sj-prediction) .sj-eyebrow {
 
     display: inline-block;
 
@@ -275,7 +271,7 @@
 }
 
 
-.sj-header h1 {
+:where(.sj-prediction) .sj-header h1 {
 
     margin: 0 0 10px;
 
@@ -293,7 +289,7 @@
 }
 
 
-.sj-header p {
+:where(.sj-prediction) .sj-header p {
 
     margin: 0;
 
@@ -313,7 +309,7 @@
    4. CARTES DES PERFORMANCES DU MODELE
    ================================================== */
 
-.sj-metrics {
+:where(.sj-prediction) .sj-metrics {
 
     display: grid;
 
@@ -325,7 +321,7 @@
 }
 
 
-.sj-metric {
+:where(.sj-prediction) .sj-metric {
 
     position: relative;
 
@@ -359,7 +355,7 @@
 }
 
 
-.sj-metric::before {
+:where(.sj-prediction) .sj-metric::before {
 
     content: "";
 
@@ -381,7 +377,7 @@
 }
 
 
-.sj-metric:hover {
+:where(.sj-prediction) .sj-metric:hover {
 
     transform: translateY(-4px);
 
@@ -389,7 +385,7 @@
 }
 
 
-.sj-metric span {
+:where(.sj-prediction) .sj-metric span {
 
     display: block;
 
@@ -403,7 +399,7 @@
 }
 
 
-.sj-metric strong {
+:where(.sj-prediction) .sj-metric strong {
 
     display: block;
 
@@ -419,7 +415,7 @@
 }
 
 
-.sj-metric small {
+:where(.sj-prediction) .sj-metric small {
 
     display: block;
 
@@ -437,7 +433,7 @@
    5. ORGANISATION DES PANNEAUX PRINCIPAUX
    ================================================== */
 
-.sj-main-grid {
+:where(.sj-prediction) .sj-main-grid {
 
     display: grid;
 
@@ -451,7 +447,7 @@
 }
 
 
-.sj-panel {
+:where(.sj-prediction) .sj-panel {
 
     min-width: 0;
 
@@ -475,7 +471,7 @@
 }
 
 
-.sj-panel h2 {
+:where(.sj-prediction) .sj-panel h2 {
 
     position: relative;
 
@@ -495,7 +491,7 @@
 }
 
 
-.sj-panel h2::after {
+:where(.sj-prediction) .sj-panel h2::after {
 
     content: "";
 
@@ -515,7 +511,7 @@
 }
 
 
-.sj-description {
+:where(.sj-prediction) .sj-description {
 
     margin: 0 0 24px;
 
@@ -533,7 +529,7 @@
    6. FORMULAIRE DE PREDICTION
    ================================================== */
 
-.sj-form-grid {
+:where(.sj-prediction) .sj-form-grid {
 
     display: grid;
 
@@ -543,7 +539,7 @@
 }
 
 
-.sj-field {
+:where(.sj-prediction) .sj-field {
 
     display: flex;
 
@@ -555,7 +551,7 @@
 }
 
 
-.sj-field span {
+:where(.sj-prediction) .sj-field span {
 
     color: #343434;
 
@@ -565,14 +561,13 @@
 }
 
 
-.sj-full {
+:where(.sj-prediction) .sj-full {
 
     grid-column: 1 / -1;
 }
 
 
-.sj-field input,
-.sj-field select {
+:where(.sj-prediction) .sj-field input, :where(.sj-prediction) .sj-field select {
 
     width: 100%;
 
@@ -607,13 +602,13 @@
 }
 
 
-.sj-field select {
+:where(.sj-prediction) .sj-field select {
 
     cursor: pointer;
 }
 
 
-.sj-field select option {
+:where(.sj-prediction) .sj-field select option {
 
     background: #ffffff;
 
@@ -623,7 +618,7 @@
 }
 
 
-.sj-field input::placeholder {
+:where(.sj-prediction) .sj-field input::placeholder {
 
     color: #858585;
 
@@ -631,15 +626,13 @@
 }
 
 
-.sj-field input:hover,
-.sj-field select:hover {
+:where(.sj-prediction) .sj-field input:hover, :where(.sj-prediction) .sj-field select:hover {
 
     border-color: rgba(232, 117, 25, 0.55);
 }
 
 
-.sj-field input:focus,
-.sj-field select:focus {
+:where(.sj-prediction) .sj-field input:focus, :where(.sj-prediction) .sj-field select:focus {
 
     border-color: var(--sj-orange);
 
@@ -649,8 +642,7 @@
 }
 
 
-.sj-field input:disabled,
-.sj-field select:disabled {
+:where(.sj-prediction) .sj-field input:disabled, :where(.sj-prediction) .sj-field select:disabled {
 
     opacity: 0.65;
 
@@ -664,7 +656,7 @@
    7. BOUTON PRINCIPAL
    ================================================== */
 
-.sj-primary {
+:where(.sj-prediction) .sj-primary {
 
     display: inline-flex;
 
@@ -709,7 +701,7 @@
 }
 
 
-.sj-primary:hover:not(:disabled) {
+:where(.sj-prediction) .sj-primary:hover:not(:disabled) {
 
     transform: translateY(-2px);
 
@@ -721,7 +713,7 @@
 }
 
 
-.sj-primary:active:not(:disabled) {
+:where(.sj-prediction) .sj-primary:active:not(:disabled) {
 
     transform: translateY(3px);
 
@@ -733,7 +725,7 @@
    8. BOUTONS SECONDAIRES
    ================================================== */
 
-.sj-secondary {
+:where(.sj-prediction) .sj-secondary {
 
     display: inline-flex;
 
@@ -770,7 +762,7 @@
 }
 
 
-.sj-secondary:hover:not(:disabled) {
+:where(.sj-prediction) .sj-secondary:hover:not(:disabled) {
 
     background: var(--sj-orange-light);
 
@@ -780,8 +772,7 @@
 }
 
 
-.sj-primary:disabled,
-.sj-secondary:disabled {
+:where(.sj-prediction) .sj-primary:disabled, :where(.sj-prediction) .sj-secondary:disabled {
 
     opacity: 0.50;
 
@@ -795,7 +786,7 @@
    9. BLOC D'INFORMATION
    ================================================== */
 
-.sj-info {
+:where(.sj-prediction) .sj-info {
 
     margin: 22px 0;
 
@@ -819,7 +810,7 @@
 }
 
 
-.sj-info strong {
+:where(.sj-prediction) .sj-info strong {
 
     display: block;
 
@@ -833,7 +824,7 @@
 }
 
 
-.sj-info p {
+:where(.sj-prediction) .sj-info p {
 
     margin: 0;
 }
@@ -843,7 +834,7 @@
    10. MESSAGES D'ERREUR
    ================================================== */
 
-.sj-error {
+:where(.sj-prediction) .sj-error {
 
     margin: 18px 0;
 
@@ -869,13 +860,13 @@
 }
 
 
-.sj-error strong {
+:where(.sj-prediction) .sj-error strong {
 
     font-weight: 800;
 }
 
 
-.sj-error p {
+:where(.sj-prediction) .sj-error p {
 
     margin: 6px 0 0;
 }
@@ -885,7 +876,7 @@
    11. MESSAGE DE CONFIRMATION
    ================================================== */
 
-.sj-success {
+:where(.sj-prediction) .sj-success {
 
     margin: 22px 0 15px;
 
@@ -909,7 +900,7 @@
 }
 
 
-.sj-success + .sj-secondary {
+:where(.sj-prediction) .sj-success + .sj-secondary {
 
     width: 100%;
 }
@@ -919,7 +910,7 @@
    12. RESULTAT AVANT LA PREDICTION
    ================================================== */
 
-.sj-empty {
+:where(.sj-prediction) .sj-empty {
 
     display: flex;
 
@@ -943,7 +934,7 @@
 }
 
 
-.sj-empty h3 {
+:where(.sj-prediction) .sj-empty h3 {
 
     margin: 0 0 14px;
 
@@ -955,7 +946,7 @@
 }
 
 
-.sj-empty p {
+:where(.sj-prediction) .sj-empty p {
 
     max-width: 310px;
 
@@ -975,7 +966,7 @@
    13. RESULTAT DE LA PREDICTION
    ================================================== */
 
-.sj-result {
+:where(.sj-prediction) .sj-result {
 
     position: relative;
 
@@ -1003,7 +994,7 @@
 }
 
 
-.sj-result span {
+:where(.sj-prediction) .sj-result span {
 
     display: block;
 
@@ -1019,7 +1010,7 @@
 }
 
 
-.sj-result strong {
+:where(.sj-prediction) .sj-result strong {
 
     display: block;
 
@@ -1037,7 +1028,7 @@
 }
 
 
-.sj-result small {
+:where(.sj-prediction) .sj-result small {
 
     display: block;
 
@@ -1051,7 +1042,7 @@
 }
 
 
-.sj-result h3 {
+:where(.sj-prediction) .sj-result h3 {
 
     margin: 20px 0 6px;
 
@@ -1063,7 +1054,7 @@
 }
 
 
-.sj-result p {
+:where(.sj-prediction) .sj-result p {
 
     margin: 0;
 
@@ -1079,7 +1070,7 @@
    14. SOUS-TITRES
    ================================================== */
 
-.sj-subtitle {
+:where(.sj-prediction) .sj-subtitle {
 
     margin: 26px 0 15px;
 
@@ -1097,7 +1088,7 @@
    15. VENTES DES QUATRE SEMAINES PRECEDENTES
    ================================================== */
 
-.sj-sales-grid {
+:where(.sj-prediction) .sj-sales-grid {
 
     display: grid;
 
@@ -1107,7 +1098,7 @@
 }
 
 
-.sj-sale {
+:where(.sj-prediction) .sj-sale {
 
     min-width: 0;
 
@@ -1129,7 +1120,7 @@
 }
 
 
-.sj-sale:hover {
+:where(.sj-prediction) .sj-sale:hover {
 
     transform: translateY(-3px);
 
@@ -1137,7 +1128,7 @@
 }
 
 
-.sj-sale span {
+:where(.sj-prediction) .sj-sale span {
 
     display: block;
 
@@ -1149,7 +1140,7 @@
 }
 
 
-.sj-sale strong {
+:where(.sj-prediction) .sj-sale strong {
 
     display: block;
 
@@ -1165,7 +1156,7 @@
 }
 
 
-.sj-sale small {
+:where(.sj-prediction) .sj-sale small {
 
     color: #777777;
 
@@ -1179,7 +1170,7 @@
    16. GRAPHIQUE DES VENTES
    ================================================== */
 
-.sj-chart {
+:where(.sj-prediction) .sj-chart {
 
     display: flex;
 
@@ -1201,7 +1192,7 @@
 }
 
 
-.sj-chart-column {
+:where(.sj-prediction) .sj-chart-column {
 
     display: flex;
 
@@ -1219,7 +1210,7 @@
 }
 
 
-.sj-chart-column span {
+:where(.sj-prediction) .sj-chart-column span {
 
     color: #333333;
 
@@ -1231,7 +1222,7 @@
 }
 
 
-.sj-chart-column small {
+:where(.sj-prediction) .sj-chart-column small {
 
     color: #5d5d5d;
 
@@ -1243,7 +1234,7 @@
 }
 
 
-.sj-bar {
+:where(.sj-prediction) .sj-bar {
 
     width: 68%;
 
@@ -1265,13 +1256,13 @@
 }
 
 
-.sj-bar:hover {
+:where(.sj-prediction) .sj-bar:hover {
 
     filter: brightness(1.10);
 }
 
 
-.sj-bar.predicted {
+:where(.sj-prediction) .sj-bar.predicted {
 
     background: linear-gradient(
         180deg,
@@ -1287,7 +1278,7 @@
    17. RESUME DE L'HISTORIQUE
    ================================================== */
 
-.sj-history-summary {
+:where(.sj-prediction) .sj-history-summary {
 
     display: grid;
 
@@ -1299,7 +1290,7 @@
 }
 
 
-.sj-history-summary article {
+:where(.sj-prediction) .sj-history-summary article {
 
     display: flex;
 
@@ -1321,7 +1312,7 @@
 }
 
 
-.sj-history-summary span {
+:where(.sj-prediction) .sj-history-summary span {
 
     color: #555555;
 
@@ -1331,7 +1322,7 @@
 }
 
 
-.sj-history-summary strong {
+:where(.sj-prediction) .sj-history-summary strong {
 
     color: var(--sj-orange-dark);
 
@@ -1347,7 +1338,7 @@
    18. FILTRES DE L'HISTORIQUE
    ================================================== */
 
-.sj-filters {
+:where(.sj-prediction) .sj-filters {
 
     display: grid;
 
@@ -1374,13 +1365,13 @@
 }
 
 
-.sj-filters .sj-primary {
+:where(.sj-prediction) .sj-filters .sj-primary {
 
     width: auto;
 }
 
 
-.sj-filters .sj-secondary {
+:where(.sj-prediction) .sj-filters .sj-secondary {
 
     width: auto;
 }
@@ -1390,7 +1381,7 @@
    19. BARRE DE RECHERCHE, TRI ET EXPORT
    ================================================== */
 
-.sj-toolbar {
+:where(.sj-prediction) .sj-toolbar {
 
     display: grid;
 
@@ -1409,13 +1400,13 @@
 }
 
 
-.sj-toolbar input[type="search"] {
+:where(.sj-prediction) .sj-toolbar input[type="search"] {
 
     background: rgba(255, 255, 255, 0.94);
 }
 
 
-.sj-toolbar .sj-secondary {
+:where(.sj-prediction) .sj-toolbar .sj-secondary {
 
     min-width: 145px;
 
@@ -1429,7 +1420,7 @@
 }
 
 
-.sj-toolbar .sj-secondary:hover:not(:disabled) {
+:where(.sj-prediction) .sj-toolbar .sj-secondary:hover:not(:disabled) {
 
     background: #ffe2c7;
 
@@ -1441,7 +1432,7 @@
    20. TABLEAU DE L'HISTORIQUE
    ================================================== */
 
-.sj-table-wrapper {
+:where(.sj-prediction) .sj-table-wrapper {
 
     width: 100%;
 
@@ -1461,7 +1452,7 @@
 }
 
 
-.sj-table {
+:where(.sj-prediction) .sj-table {
 
     width: 100%;
 
@@ -1477,7 +1468,7 @@
 }
 
 
-.sj-table thead {
+:where(.sj-prediction) .sj-table thead {
 
     background: #fce8d7;
 
@@ -1485,7 +1476,7 @@
 }
 
 
-.sj-table th {
+:where(.sj-prediction) .sj-table th {
 
     padding: 16px 14px;
 
@@ -1499,7 +1490,7 @@
 }
 
 
-.sj-table td {
+:where(.sj-prediction) .sj-table td {
 
     padding: 17px 14px;
 
@@ -1513,7 +1504,7 @@
 }
 
 
-.sj-table tbody tr {
+:where(.sj-prediction) .sj-table tbody tr {
 
     background: rgba(255, 255, 255, 0.85);
 
@@ -1521,25 +1512,25 @@
 }
 
 
-.sj-table tbody tr:nth-child(even) {
+:where(.sj-prediction) .sj-table tbody tr:nth-child(even) {
 
     background: rgba(243, 243, 243, 0.85);
 }
 
 
-.sj-table tbody tr:hover {
+:where(.sj-prediction) .sj-table tbody tr:hover {
 
     background: #fff1e4;
 }
 
 
-.sj-table tbody tr:last-child td {
+:where(.sj-prediction) .sj-table tbody tr:last-child td {
 
     border-bottom: none;
 }
 
 
-.sj-table td:nth-child(2) {
+:where(.sj-prediction) .sj-table td:nth-child(2) {
 
     min-width: 175px;
 
@@ -1547,7 +1538,7 @@
 }
 
 
-.sj-table td:last-child {
+:where(.sj-prediction) .sj-table td:last-child {
 
     white-space: nowrap;
 
@@ -1557,7 +1548,7 @@
 }
 
 
-.sj-table .sj-quantity {
+:where(.sj-prediction) .sj-table .sj-quantity {
 
     color: var(--sj-orange-dark);
 
@@ -1569,7 +1560,7 @@
 }
 
 
-.sj-table td[colspan] {
+:where(.sj-prediction) .sj-table td[colspan] {
 
     padding: 45px 20px;
 
@@ -1585,7 +1576,7 @@
    21. PAGINATION
    ================================================== */
 
-.sj-pagination {
+:where(.sj-prediction) .sj-pagination {
 
     display: flex;
 
@@ -1605,7 +1596,7 @@
 }
 
 
-.sj-count {
+:where(.sj-prediction) .sj-count {
 
     margin: 0;
 
@@ -1617,7 +1608,7 @@
 }
 
 
-.sj-page-controls {
+:where(.sj-prediction) .sj-page-controls {
 
     display: flex;
 
@@ -1631,7 +1622,7 @@
 }
 
 
-.sj-page-controls strong {
+:where(.sj-prediction) .sj-page-controls strong {
 
     color: #444444;
 
@@ -1643,7 +1634,7 @@
 }
 
 
-.sj-page-controls .sj-secondary {
+:where(.sj-prediction) .sj-page-controls .sj-secondary {
 
     min-height: 38px;
 
@@ -1657,7 +1648,7 @@
    22. PIED DE PAGE
    ================================================== */
 
-.sj-footer {
+:where(.sj-prediction) .sj-footer {
 
     margin-top: 28px;
 
@@ -1743,10 +1734,7 @@
 }
 
 
-.sj-header,
-.sj-metrics,
-.sj-main-grid,
-.sj-container > .sj-panel {
+:where(.sj-prediction) .sj-header, :where(.sj-prediction) .sj-metrics, :where(.sj-prediction) .sj-main-grid, :where(.sj-prediction) .sj-container > .sj-panel {
 
     animation: sj-apparition 0.35s ease-out;
 }
@@ -1763,27 +1751,27 @@
         padding: 18px 22px;
     }
 
-    .sj-panel {
+    :where(.sj-prediction) .sj-panel {
 
         padding: 23px;
     }
 
-    .sj-main-grid {
+    :where(.sj-prediction) .sj-main-grid {
 
         gap: 18px;
     }
 
-    .sj-metrics {
+    :where(.sj-prediction) .sj-metrics {
 
         gap: 14px;
     }
 
-    .sj-metric {
+    :where(.sj-prediction) .sj-metric {
 
         padding: 18px;
     }
 
-    .sj-filters {
+    :where(.sj-prediction) .sj-filters {
 
         grid-template-columns:
             minmax(160px, 2fr)
@@ -1797,8 +1785,7 @@
         padding: 16px;
     }
 
-    .sj-filters .sj-primary,
-    .sj-filters .sj-secondary {
+    :where(.sj-prediction) .sj-filters .sj-primary, :where(.sj-prediction) .sj-filters .sj-secondary {
 
         padding-left: 12px;
 
@@ -1814,38 +1801,37 @@
 
 @media (max-width: 1000px) {
 
-    .sj-main-grid {
+    :where(.sj-prediction) .sj-main-grid {
 
         grid-template-columns: 1fr;
     }
 
-    .sj-metrics {
+    :where(.sj-prediction) .sj-metrics {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sj-filters {
+    :where(.sj-prediction) .sj-filters {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sj-filters .sj-primary,
-    .sj-filters .sj-secondary {
+    :where(.sj-prediction) .sj-filters .sj-primary, :where(.sj-prediction) .sj-filters .sj-secondary {
 
         width: 100%;
     }
 
-    .sj-toolbar {
+    :where(.sj-prediction) .sj-toolbar {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sj-toolbar .sj-secondary {
+    :where(.sj-prediction) .sj-toolbar .sj-secondary {
 
         grid-column: 1 / -1;
     }
 
-    .sj-empty {
+    :where(.sj-prediction) .sj-empty {
 
         min-height: 280px;
     }
@@ -1866,7 +1852,7 @@
         background-attachment: scroll;
     }
 
-    .sj-tabs {
+    :where(.sj-prediction) .sj-tabs {
 
         top: 8px;
 
@@ -1883,14 +1869,14 @@
         border-radius: 15px;
     }
 
-    .sj-brand {
+    :where(.sj-prediction) .sj-brand {
 
         text-align: center;
 
         font-size: 23px;
     }
 
-    .sj-nav-links {
+    :where(.sj-prediction) .sj-nav-links {
 
         display: grid;
 
@@ -1899,7 +1885,7 @@
         gap: 5px;
     }
 
-    .sj-tab {
+    :where(.sj-prediction) .sj-tab {
 
         width: 100%;
 
@@ -1910,57 +1896,57 @@
         font-size: 13px;
     }
 
-    .sj-header {
+    :where(.sj-prediction) .sj-header {
 
         padding: 6px 2px;
 
         margin-bottom: 20px;
     }
 
-    .sj-header h1 {
+    :where(.sj-prediction) .sj-header h1 {
 
         font-size: 29px;
 
         letter-spacing: -0.5px;
     }
 
-    .sj-header p {
+    :where(.sj-prediction) .sj-header p {
 
         font-size: 13px;
     }
 
-    .sj-eyebrow {
+    :where(.sj-prediction) .sj-eyebrow {
 
         font-size: 9px;
 
         letter-spacing: 1px;
     }
 
-    .sj-panel {
+    :where(.sj-prediction) .sj-panel {
 
         padding: 18px;
 
         border-radius: 17px;
     }
 
-    .sj-panel h2 {
+    :where(.sj-prediction) .sj-panel h2 {
 
         font-size: 20px;
     }
 
-    .sj-description {
+    :where(.sj-prediction) .sj-description {
 
         font-size: 13px;
     }
 
-    .sj-metrics {
+    :where(.sj-prediction) .sj-metrics {
 
         gap: 10px;
 
         margin-bottom: 18px;
     }
 
-    .sj-metric {
+    :where(.sj-prediction) .sj-metric {
 
         min-height: 125px;
 
@@ -1969,80 +1955,76 @@
         border-radius: 13px;
     }
 
-    .sj-metric strong {
+    :where(.sj-prediction) .sj-metric strong {
 
         font-size: 27px;
     }
 
-    .sj-metric small {
+    :where(.sj-prediction) .sj-metric small {
 
         font-size: 11px;
     }
 
-    .sj-form-grid,
-    .sj-filters,
-    .sj-toolbar {
+    :where(.sj-prediction) .sj-form-grid, :where(.sj-prediction) .sj-filters, :where(.sj-prediction) .sj-toolbar {
 
         grid-template-columns: 1fr;
 
         gap: 14px;
     }
 
-    .sj-filters {
+    :where(.sj-prediction) .sj-filters {
 
         padding: 14px;
     }
 
-    .sj-field input,
-    .sj-field select {
+    :where(.sj-prediction) .sj-field input, :where(.sj-prediction) .sj-field select {
 
         font-size: 16px;
     }
 
-    .sj-sales-grid {
+    :where(.sj-prediction) .sj-sales-grid {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sj-chart {
+    :where(.sj-prediction) .sj-chart {
 
         gap: 5px;
 
         padding: 20px 5px;
     }
 
-    .sj-chart-column span,
-    .sj-chart-column small {
+    :where(.sj-prediction) .sj-chart-column span, :where(.sj-prediction) .sj-chart-column small {
 
         font-size: 10px;
     }
 
-    .sj-result strong {
+    :where(.sj-prediction) .sj-result strong {
 
         font-size: 48px;
     }
 
-    .sj-history-summary {
+    :where(.sj-prediction) .sj-history-summary {
 
         gap: 10px;
     }
 
-    .sj-history-summary article {
+    :where(.sj-prediction) .sj-history-summary article {
 
         padding: 14px 12px;
     }
 
-    .sj-history-summary span {
+    :where(.sj-prediction) .sj-history-summary span {
 
         font-size: 11px;
     }
 
-    .sj-history-summary strong {
+    :where(.sj-prediction) .sj-history-summary strong {
 
         font-size: 25px;
     }
 
-    .sj-pagination {
+    :where(.sj-prediction) .sj-pagination {
 
         flex-direction: column;
 
@@ -2051,27 +2033,27 @@
         text-align: center;
     }
 
-    .sj-page-controls {
+    :where(.sj-prediction) .sj-page-controls {
 
         gap: 8px;
     }
 
-    .sj-page-controls .sj-secondary {
+    :where(.sj-prediction) .sj-page-controls .sj-secondary {
 
         padding: 8px 11px;
     }
 
-    .sj-empty {
+    :where(.sj-prediction) .sj-empty {
 
         min-height: 240px;
     }
 
-    .sj-empty h3 {
+    :where(.sj-prediction) .sj-empty h3 {
 
         font-size: 18px;
     }
 
-    .sj-footer {
+    :where(.sj-prediction) .sj-footer {
 
         font-size: 11px;
     }
@@ -2085,9 +2067,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .sj-prediction *,
-    .sj-prediction *::before,
-    .sj-prediction *::after {
+    .sj-prediction *, .sj-prediction *::before, .sj-prediction *::after {
 
         animation: none !important;
 
@@ -2381,17 +2361,4 @@
 }
 
 
-/* Affichage pleine largeur du module prediction */
 
-#root:has(.sj-prediction) {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    text-align: left;
-}
-
-body:has(.sj-prediction) {
-    margin: 0;
-    overflow-x: hidden;
-}
