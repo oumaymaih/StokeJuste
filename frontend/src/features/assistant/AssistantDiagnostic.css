@@ -1,0 +1,46 @@
+/* Styles limités au Copilote. */
+.sj-ai-diagnostic-link {text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sj-ai-diagnostic-link[aria-disabled=true] {opacity:.5;cursor:not-allowed}
+.sj-diag-panel {background:#fff;border:1px solid var(--ai-line);border-radius:17px;overflow:hidden;box-shadow:0 4px 18px #1e293b06}
+.sj-diag-content {display:flex;flex-direction:column;gap:20px;padding:24px clamp(14px,3vw,30px)}
+.sj-diag-hero {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.sj-diag-hero-icon,.sj-diag-lot-icon {display:grid;place-items:center;flex-shrink:0;color:var(--ai-orange);background:#fff0e4;border-radius:13px;width:54px;height:54px}
+.sj-diag-hero>div:nth-child(2) {flex:1;min-width:180px}
+.sj-diag-hero h2 {font-size:20px;line-height:1.35;margin-bottom:6px}
+.sj-diag-hero p,.sj-diag-scope,.sj-diag-note {font-size:13px;color:var(--ai-muted);line-height:1.55}
+.sj-diag-primary {display:flex;align-items:center;justify-content:center;gap:8px;background:#ea580c;color:white;border:0;border-radius:10px;padding:12px 16px;font-size:13px!important;font-weight:700!important;white-space:nowrap}
+.sj-diag-primary:hover:not(:disabled) {background:#c2410c}
+.sj-diag-scope {display:flex;align-items:center;gap:8px;border:1px solid #fed7aa;background:#fffaf5;padding:10px 12px;border-radius:10px;color:#9a3412}
+.sj-diag-scope svg {flex-shrink:0}
+.sj-diag-empty {display:grid;justify-items:center;gap:9px;text-align:center;padding:40px 16px;border:1px dashed var(--ai-line);border-radius:12px;color:var(--ai-muted)}
+.sj-diag-empty svg {color:var(--ai-orange)}
+.sj-diag-empty h3 {color:var(--ai-ink);font-size:17px}
+.sj-diag-empty p {max-width:550px;font-size:13px}
+.sj-diag-results {display:flex;flex-direction:column;gap:16px}
+.sj-diag-results-heading {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sj-diag-results-heading h2 {font-size:18px}.sj-diag-results-heading h3 {font-size:16px}
+.sj-diag-results-heading small {font-size:11px;color:var(--ai-muted)}
+.sj-diag-kpis {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sj-diag-kpis>div {display:flex;flex-direction:column;gap:7px;border:1px solid var(--ai-line);border-radius:12px;padding:15px;background:#fff}
+.sj-diag-kpis small,.sj-diag-lot-facts small {font-size:12px;color:var(--ai-muted)}
+.sj-diag-kpis strong {font-size:28px;line-height:1.2;color:var(--ai-ink);font-variant-numeric:tabular-nums}
+.sj-diag-filter {display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ai-muted)}
+.sj-diag-filter select {border:1px solid var(--ai-line);border-radius:8px;background:#fff;padding:8px;font:inherit;color:var(--ai-ink)}
+.sj-diag-lots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sj-diag-lot {display:flex;flex-direction:column;gap:13px;border:1px solid var(--ai-line);border-radius:13px;padding:15px;min-width:0}
+.sj-diag-lot-head {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sj-diag-lot-icon {width:40px;height:40px;border-radius:10px}
+.sj-diag-lot-title {flex:1;min-width:100px;overflow-wrap:anywhere}
+.sj-diag-lot-title h3 {font-size:15px}.sj-diag-lot-title p {font-size:12px;color:var(--ai-muted)}
+.sj-diag-expiry {background:#ffedd5;color:#9a3412;font-size:11px;font-weight:700;padding:5px 9px;border-radius:20px}
+.sj-diag-danger {background:#fee2e2;color:#991b1b}
+.sj-diag-lot-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sj-diag-lot-facts div {display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.sj-diag-lot-facts b {font-size:14px;font-weight:650}
+.sj-diag-lot-footer {border-top:1px solid var(--ai-line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.sj-diag-lot-footer span {flex:1;min-width:100px;font-size:11px;color:var(--ai-muted);line-height:1.4}
+.sj-diag-analysis {border:1px solid var(--ai-line);border-radius:12px;padding:13px}
+.sj-diag-analysis>summary {cursor:pointer;font-size:14px;font-weight:700;color:var(--ai-orange)}
+.sj-diag-analysis[open]>summary {margin-bottom:12px}
+@media(max-width:900px){.sj-diag-lots{grid-template-columns:1fr}}
+@media(max-width:600px){.sj-diag-kpis{grid-template-columns:1fr}.sj-diag-primary{width:100%}.sj-diag-content{padding:15px}.sj-diag-filter{flex-wrap:wrap}}
