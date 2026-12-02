@@ -1,0 +1,472 @@
+﻿{
+    "schema_version":  1,
+    "scope":  "stockjuste_local_mvp",
+    "sources":  [
+                    {
+                        "source_id":  "ONSSA-001",
+                        "title":  "Loi n°28-07 relative à la sécurité sanitaire des produits alimentaires",
+                        "path":  "reglementation_maroc/onssa_loi_28_07_fr.pdf",
+                        "source_sha256":  "65743986d8879d24adc144782f56b027361b72f2ba12e2f152038107e0aecf1c",
+                        "registry_sha256":  "a67a7343f96e463f53154d4faf430327893af3739d541f68c7d0491783488ace",
+                        "chunks_sha256":  "b39d572cb3047b32acd0d56546275478e160a281eedd3e5a8bdc8f9211f24ea2",
+                        "chunk_count":  52,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false,
+                                       "actualite_reglementaire":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "ONSSA-002",
+                        "title":  "Décret n°2-12-389 fixant les conditions et les modalités d’étiquetage des produits alimentaires",
+                        "path":  "reglementation_maroc/onssa_decret_etiquetage_fr.pdf",
+                        "source_sha256":  "dc80eac1c4e92b10a8a9c11dc195ba47d54cd71858cae380cfadc1d97750245f",
+                        "registry_sha256":  "209df9e2bbddae3b3d8d41a3ee0ba4abc484ee09c4f039122bad2e6a2515c1de",
+                        "chunks_sha256":  "6ef557670f33fa0ed8b897b85e4d643e94d1e5a5a2f910b041b1b677718bff4e",
+                        "chunk_count":  71,
+                        "deferred_documents":  [
+                                                   "ONSSA-002:p0016",
+                                                   "ONSSA-002:p0017",
+                                                   "ONSSA-002:p0018",
+                                                   "ONSSA-002:p0019"
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false,
+                                       "actualite_reglementaire":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "ONSSA-003",
+                        "title":  "Arrêté conjoint n°1289-22 relatif aux produits microbiologiquement très périssables",
+                        "path":  "reglementation_maroc/onssa_produits_perissables_fr.pdf",
+                        "source_sha256":  "16cc99003e4053893c0ec8299775f483f52fc666ddae3ff84949b2c5d7be02a4",
+                        "registry_sha256":  "0cf73b4d4fdbcac8343ac0155583ca0713317de455f2ee64533442585af51a54",
+                        "chunks_sha256":  "49801e7334e102de84543cb0e009bc4404e4815fdfadb2fc895c88b537e802f8",
+                        "chunk_count":  82,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false,
+                                       "actualite_reglementaire":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "RETAILSAFE-001",
+                        "title":  "RetailSafe Food Safety Assurance System",
+                        "path":  "gestion_stock/retailsafe_manual_en.pdf",
+                        "source_sha256":  "aca660da38d6f826a3a4de75f33e9a665590dce3f209555c846dbd128b4287fc",
+                        "registry_sha256":  "dc6c5a215c9fb46b14d9bfb20fd6e55ba21bf7e3869e8ae4c9a925857e10ad9a",
+                        "chunks_sha256":  "1c4ff79d1ce09376ac865a4e091f33047d8cbf8deec382e9d5b81fbd0d3a8b90",
+                        "chunk_count":  18,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "FAO-001",
+                        "title":  "Bonnes pratiques de conservation et de rotation des aliments",
+                        "path":  "conservation/fao_bonnes_pratiques_fr.md",
+                        "source_sha256":  "fec04f0b4cbef4c9a484eb21a2ca202cacc3f4e37037319dfaf5e114335aa0e7",
+                        "registry_sha256":  "fd7b6ac5bf74f7d6c46063b9b4a7ddddc910e31c576c3aaed1587705908b76a9",
+                        "chunks_sha256":  "e84ce5fc6c14f1c5dc3be4138540c03fa04888f6a0f21970a21c1abc5a07ab3e",
+                        "chunk_count":  5,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "REFED-001",
+                        "title":  "Retail Food Waste Action Guide",
+                        "path":  "strategies_antigaspillage/refed_retail_food_waste_guide_en.pdf",
+                        "source_sha256":  "cfcd2f65ea2ee5c8b35bfba2c6fb78d5a8bfdbf00178f12e1ca2750f1fac3814",
+                        "registry_sha256":  "4557dc864f2c13b0f5df1d25ff22091c495ea0a8cf3c2ac0c3b15c7a2a162158",
+                        "chunks_sha256":  "5f4d58e2853f314492380deba5269f2a93027c1842c5f4ef8c3d368f8fb82e5e",
+                        "chunk_count":  101,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "REFED-002",
+                        "title":  "Food Waste Reduction Solutions for Retailers",
+                        "path":  "strategies_antigaspillage/refed_retail_solutions_en.md",
+                        "source_sha256":  "c3fbfc737fb1203e21fcf0db3cc7e28a81336f59aa3ce4da96e2704178bb8445",
+                        "registry_sha256":  "63ff631794273f4af62bd9784e7a3318e94a9672f14240655656fa65f9c91769",
+                        "chunks_sha256":  "a750414cf5f5808b4b06a5a6d774c0528fcb58825254cbc37dac5c08f5e9aa05",
+                        "chunk_count":  7,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "EDF-001",
+                        "title":  "Operational Food Waste Solutions for Retailers",
+                        "path":  "strategies_antigaspillage/edf_retail_solutions_en.md",
+                        "source_sha256":  "4ea5069b508cb02dc5d973a7f15ad03e5b7df26e9642e05632155065979ae18f",
+                        "registry_sha256":  "8c9681702893e3f6c6a3b04e7262621de95629466b5ed3f51f09edb7382baa66",
+                        "chunks_sha256":  "c1c18f2aa97a386c9153958d54f49576fe5fa8acbfea6c1c047ccc1e92475e56",
+                        "chunk_count":  8,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "FLW-001",
+                        "title":  "Food Loss and Waste Accounting and Reporting Standard, Version 1.0",
+                        "path":  "evaluation_strategies/flw_measurement_standard_en.pdf",
+                        "source_sha256":  "8d2fa9f3ca65360b82118d70528c33f49857578d250713c6a7410c04cf2741e4",
+                        "registry_sha256":  "b1be0c59eae5fc7bd0d40ed46c2328b930cee5ddfde8b7b5bdd6540aa250067f",
+                        "chunks_sha256":  "b7554147b96085b3c08bfe8f3235490dad89e031f3ac2c980d19d4b9f67f6a7c",
+                        "chunk_count":  90,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "REFED-003",
+                        "title":  "Food Waste Measurement and Reporting: Best Practices for Businesses",
+                        "path":  "evaluation_strategies/refed_measurement_reporting_en.pdf",
+                        "source_sha256":  "0a8cee89b62653dedee08f0170a865ed79d73c41a6bc247d23392e762a1f752e",
+                        "registry_sha256":  "5fb4435175fbca9a9ac8f6afa9470de9cd902406bb8ef4590607e2409fd0ec7b",
+                        "chunks_sha256":  "045823593028e231f744f1bb0fa56b4a528cf8173dcc081e47c33268f8323b13",
+                        "chunk_count":  87,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "a_valider",
+                        "checks":  {
+                                       "contenu_et_extraction":  false,
+                                       "provenance_et_references":  false,
+                                       "droits_reutilisation":  false
+                                   },
+                        "reviewed_by":  "",
+                        "review_note":  "",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-001",
+                        "title":  "STR-001 — Remise progressive",
+                        "path":  "fiches_strategies/STR_001_remise_progressive_fr.md",
+                        "source_sha256":  "219b5359bbedbd8b4882209ca222d368d76afbebbf7d318f9358f84d078d2866",
+                        "registry_sha256":  "b2e7413305725f7c725e0808bee39995c78422aa149e607e08eebcc90feda198",
+                        "chunks_sha256":  "17f0eeafd25be54688aa638c6f85c47c21dba9b781b872e6946d0b6e2775b8f6",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-002",
+                        "title":  "STR-002 — Rotation FEFO",
+                        "path":  "fiches_strategies/STR_002_rotation_fefo_fr.md",
+                        "source_sha256":  "5176876927d8fe73c92c50f49b5fb4fdf8aee31ca1565f97185308604d237ade",
+                        "registry_sha256":  "b781d995310858bee4019f33d2822925209ba1dbc0d8ae30de4bdd6dc194d346",
+                        "chunks_sha256":  "b8fd2b7b5b41e247cd5913866321ab5a494050060b2eb2031738a121561818b7",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-003",
+                        "title":  "STR-003 — Mise en avant des produits",
+                        "path":  "fiches_strategies/STR_003_mise_en_avant_fr.md",
+                        "source_sha256":  "995bf8946a38ea1b9cd671d9352f9d825f8d4facb66d037ab45461daf436a583",
+                        "registry_sha256":  "74b9d8c2f12423c895480454bac67ae2f79d5d9b9a743e68a872c6e87ee1b77b",
+                        "chunks_sha256":  "8b807d71cad2f4c526ca63046d7b7cdee12c7cca0eead2e66ad54a588178d00f",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-004",
+                        "title":  "STR-004 — Offre groupée",
+                        "path":  "fiches_strategies/STR_004_offre_groupee_fr.md",
+                        "source_sha256":  "d01a2cbf5b977cedb61741cde642ee7ceb5f33f46131808532e033d35314d3e5",
+                        "registry_sha256":  "8b36d81e8c5264ceecee99728e2d9d2b05f3ce413569382cf1b337a264b9d4ab",
+                        "chunks_sha256":  "607e90083c9a1246a63c7040fc4b508b1058ad6a8237dfcf0ea393869769ded8",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-005",
+                        "title":  "STR-005 — Panier anti-gaspillage",
+                        "path":  "fiches_strategies/STR_005_panier_antigaspillage_fr.md",
+                        "source_sha256":  "5913f21d24268421cfe517500caf6b28b7e46d86c913df63680b5f07229a8ebc",
+                        "registry_sha256":  "cae39d0699e054b0756a329d59d769a8bf41ef47614b611b6e02e0c7f189e6b5",
+                        "chunks_sha256":  "58bc2c5c56439ffb3a1da59a460e0a48499f8e1396a5fc14599d9a2a3674a478",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-006",
+                        "title":  "STR-006 — Don alimentaire",
+                        "path":  "fiches_strategies/STR_006_don_alimentaire_fr.md",
+                        "source_sha256":  "46f4081f1e8e2e836efd0c4b8b09d672149e7cbe23b9d667994b5e8b97e101b3",
+                        "registry_sha256":  "8de3b4a20710f6892d50c001cd59e487abe0a00ef5388a41231005ae99196f46",
+                        "chunks_sha256":  "866052a4c9e6ab01970c34b2912b9739f8e2a2b24dfedf9ba38a63e2f796971f",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-007",
+                        "title":  "STR-007 — Retour fournisseur",
+                        "path":  "fiches_strategies/STR_007_retour_fournisseur_fr.md",
+                        "source_sha256":  "33705790df35e5a9812050931d88407c3ee53ae499cd9ef5ef29e26c7837c8c5",
+                        "registry_sha256":  "838f49ead6801081ff9298d9fec5f50906966ea7e44cb9df7d97110bd8929fa8",
+                        "chunks_sha256":  "ea4a363e81d229f6e1937b8cb494f94093ba1569130a27c0954bf10fcdf82fb2",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-008",
+                        "title":  "STR-008 — Optimisation du réapprovisionnement",
+                        "path":  "fiches_strategies/STR_008_optimisation_reapprovisionnement_fr.md",
+                        "source_sha256":  "ebadea662da1fccdef9af34b85e958663e6312ae5d01081ca4e9fd7e92f08596",
+                        "registry_sha256":  "f72cdf6bada8548e49978c2292dbda6c1b1c27a7537fa316fe4c110a3f01a15d",
+                        "chunks_sha256":  "c46bb74f3eb479934612e04ed73d29c470ae82e1bbb1db204fcb994a849cfeee",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-009",
+                        "title":  "STR-009 — Optimisation de la conservation",
+                        "path":  "fiches_strategies/STR_009_optimisation_conservation_fr.md",
+                        "source_sha256":  "58540c4733dcdb7794f97d5623e561f78e383970f89bba2cb03da97f5ff832cc",
+                        "registry_sha256":  "59c93f408ff50c26d7c771e8150515e853b7d8c9c917a503908ce4aa9e12caa6",
+                        "chunks_sha256":  "99f4d60498f04eb820185d2ee1e0872a4099559ad1e57c1c03ea70d148e8a15a",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    },
+                    {
+                        "source_id":  "STR-010",
+                        "title":  "STR-010 — Retrait des produits non conformes",
+                        "path":  "fiches_strategies/STR_010_retrait_non_conformes_fr.md",
+                        "source_sha256":  "9c3d3b57a5d7225bc83a424630b4f4b4cb7108303ad6b85190aab8d6f876406e",
+                        "registry_sha256":  "e0558dd7f2a20e4b574e98231911dbe7c3714bc0c99a989cdb4733ccfc98e63b",
+                        "chunks_sha256":  "c2a1fe2c12da4634816d9e82c1b132e25452d541da494c3416cd4fc5ac029252",
+                        "chunk_count":  9,
+                        "deferred_documents":  [
+
+                                               ],
+                        "decision":  "valide",
+                        "checks":  {
+                                       "contenu_et_extraction":  true,
+                                       "provenance_et_references":  true,
+                                       "droits_reutilisation":  true
+                                   },
+                        "reviewed_by":  "Equipe StockJuste",
+                        "review_note":  "Validation interne pour le prototype academique uniquement.",
+                        "excluded_chunk_ids":  [
+
+                                               ]
+                    }
+                ]
+}

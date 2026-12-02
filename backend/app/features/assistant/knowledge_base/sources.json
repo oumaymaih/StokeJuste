@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "project": "StockJuste",
+  "response_language": "fr",
+  "supported_document_languages": [
+    "fr",
+    "en"
+  ],
+  "page_numbering": "pdf_1_based_inclusive",
+  "page_ranges_convention": "null = document entier candidat à la préparation; liste de couples [début, fin] = pages à sélectionner. Aucun document ne doit être indexé sans validation préalable.",
+  "validation_policy": "Toutes les entrées sont a_valider. Vérifier contenu, extraction, provenance et droits de réutilisation; pour la réglementation, vérifier aussi les textes en vigueur. Les URL sont des liens de référence repris de la collecte, non revérifiés en ligne à cette étape.",
+  "sources": [
+    {
+      "source_id": "ONSSA-001",
+      "path": "reglementation_maroc/onssa_loi_28_07_fr.pdf",
+      "title": "Loi n°28-07 relative à la sécurité sanitaire des produits alimentaires",
+      "organization": "ONSSA (diffuseur officiel)",
+      "language": "fr",
+      "category": "reglementation_maroc",
+      "source_type": "reglementation",
+      "jurisdiction": "MA",
+      "url": "https://www.onssa.gov.ma/wp-content/uploads/2022/06/Reglementation/A.Reglementation-Transversale/3.%20Securite-Sanitaire/3.1.%20S%C3%A9curit%C3%A9%20Sanitaire%20des%20Produits%20Alimentaires/LOI.28-07.FR.pdf",
+      "publication_year": 2010,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Vérifier la version en vigueur avant usage commercial.",
+      "pdf_page_count": 12
+    },
+    {
+      "source_id": "ONSSA-002",
+      "path": "reglementation_maroc/onssa_decret_etiquetage_fr.pdf",
+      "title": "Décret n°2-12-389 fixant les conditions et les modalités d’étiquetage des produits alimentaires",
+      "organization": "ONSSA (diffuseur officiel)",
+      "language": "fr",
+      "category": "reglementation_maroc",
+      "source_type": "reglementation",
+      "jurisdiction": "MA",
+      "url": "https://www.onssa.gov.ma/wp-content/uploads/2022/11/DEC.2-12-389.FR_.c2.pdf",
+      "publication_year": 2013,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Vérifier les modifications applicables et les tableaux éventuels.",
+      "pdf_page_count": 21
+    },
+    {
+      "source_id": "ONSSA-003",
+      "path": "reglementation_maroc/onssa_produits_perissables_fr.pdf",
+      "title": "Arrêté conjoint n°1289-22 relatif aux produits microbiologiquement très périssables",
+      "organization": "ONSSA (diffuseur officiel)",
+      "language": "fr",
+      "category": "reglementation_maroc",
+      "source_type": "reglementation",
+      "jurisdiction": "MA",
+      "url": "https://www.onssa.gov.ma/wp-content/uploads/2024/01/ARR.1289-22.FR_.c1.pdf",
+      "publication_year": 2022,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Version téléchargée intégrant la modification n°2759-23 de 2023. Préserver la structure des tableaux de l’annexe; vérifier l’actualité réglementaire.",
+      "pdf_page_count": 4
+    },
+    {
+      "source_id": "RETAILSAFE-001",
+      "path": "gestion_stock/retailsafe_manual_en.pdf",
+      "title": "RetailSafe Food Safety Assurance System",
+      "organization": "Food Standards Agency Scotland / Food Standards Scotland",
+      "language": "en",
+      "category": "gestion_stock",
+      "source_type": "guide_pratique",
+      "jurisdiction": "GB-SCT",
+      "url": "https://www.foodstandards.gov.scot/business-guidance/running-a-food-business/publications/retailsafe",
+      "publication_year": 2006,
+      "page_ranges": [
+        [
+          23,
+          27
+        ],
+        [
+          45,
+          46
+        ]
+      ],
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Fichier diffusé sous le nom September 2021; édition indiquée dans le document : juillet 2006. Bonnes pratiques seulement; pas de transposition des obligations ni températures écossaises au Maroc.",
+      "pdf_page_count": 96,
+      "original_scope": "Commerces manipulant des aliments à haut risque non emballés."
+    },
+    {
+      "source_id": "FAO-001",
+      "path": "conservation/fao_bonnes_pratiques_fr.md",
+      "title": "Bonnes pratiques de conservation et de rotation des aliments",
+      "organization": "FAO / StockJuste (synthèse)",
+      "language": "fr",
+      "category": "conservation",
+      "source_type": "synthese_web",
+      "jurisdiction": "international",
+      "url": "https://www.fao.org/platform-food-loss-waste/food-waste/food-waste-reduction/how-to-reduce-your-food-waste/fr",
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Synthèse rédigée pour StockJuste; distinguer les recommandations originales des adaptations au commerce.",
+      "original_scope": "Ménages"
+    },
+    {
+      "source_id": "REFED-001",
+      "path": "strategies_antigaspillage/refed_retail_food_waste_guide_en.pdf",
+      "title": "Retail Food Waste Action Guide",
+      "organization": "ReFED",
+      "language": "en",
+      "category": "strategies_antigaspillage",
+      "source_type": "guide_pratique",
+      "jurisdiction": "US",
+      "url": "https://refed.org/downloads/retail-food-waste-action-guide/",
+      "publication_year": 2018,
+      "page_ranges": [
+        [
+          3,
+          14
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          34,
+          42
+        ]
+      ],
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Édition 2018 indiquée sur la couverture. Conseils opérationnels; ne pas appliquer les règles juridiques ou fiscales américaines au Maroc.",
+      "pdf_page_count": 44
+    },
+    {
+      "source_id": "REFED-002",
+      "path": "strategies_antigaspillage/refed_retail_solutions_en.md",
+      "title": "Food Waste Reduction Solutions for Retailers",
+      "organization": "ReFED / StockJuste (synthèse)",
+      "language": "en",
+      "category": "strategies_antigaspillage",
+      "source_type": "synthese_web",
+      "jurisdiction": "US",
+      "url": "https://refed.org/stakeholders/retailers/",
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Synthèse avec adaptations explicites StockJuste."
+    },
+    {
+      "source_id": "EDF-001",
+      "path": "strategies_antigaspillage/edf_retail_solutions_en.md",
+      "title": "Operational Food Waste Solutions for Retailers",
+      "organization": "Environmental Defense Fund / StockJuste (synthèse)",
+      "language": "en",
+      "category": "strategies_antigaspillage",
+      "source_type": "synthese_web",
+      "jurisdiction": "US",
+      "url": "https://supplychain.edf.org/resources/retail-food-waste-solutions/",
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Synthèse avec adaptations explicites StockJuste."
+    },
+    {
+      "source_id": "FLW-001",
+      "path": "evaluation_strategies/flw_measurement_standard_en.pdf",
+      "title": "Food Loss and Waste Accounting and Reporting Standard, Version 1.0",
+      "organization": "Food Loss & Waste Protocol",
+      "language": "en",
+      "category": "evaluation_strategies",
+      "source_type": "norme_volontaire",
+      "jurisdiction": "international",
+      "url": "https://flwprotocol.org/wp-content/uploads/2017/05/FLW_Standard_final_2016.pdf",
+      "publication_year": 2016,
+      "page_ranges": [
+        [
+          17,
+          21
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          93,
+          95
+        ],
+        [
+          109,
+          113
+        ],
+        [
+          138,
+          141
+        ]
+      ],
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Définitions, objectifs, quantification, causes, suivi, redistribution. La norme mesure le poids; le MVP mesure les unités et les MAD, sans prétendre être conforme.",
+      "pdf_page_count": 160
+    },
+    {
+      "source_id": "REFED-003",
+      "path": "evaluation_strategies/refed_measurement_reporting_en.pdf",
+      "title": "Food Waste Measurement and Reporting: Best Practices for Businesses",
+      "organization": "ReFED",
+      "language": "en",
+      "category": "evaluation_strategies",
+      "source_type": "guide_mesure",
+      "jurisdiction": "US",
+      "url": "https://refed.org/downloads/food-waste-measurement-and-reporting-best-practices-for-businesses/",
+      "publication_year": 2026,
+      "page_ranges": [
+        [
+          1,
+          23
+        ],
+        [
+          25,
+          31
+        ]
+      ],
+      "reference_ids": [],
+      "validation_status": "a_valider",
+      "notes": "Juillet 2026 selon la couverture. Adapter les indicateurs à la disponibilité réelle des données.",
+      "pdf_page_count": 31
+    },
+    {
+      "source_id": "STR-001",
+      "path": "fiches_strategies/STR_001_remise_progressive_fr.md",
+      "title": "STR-001 — Remise progressive",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-002",
+      "path": "fiches_strategies/STR_002_rotation_fefo_fr.md",
+      "title": "STR-002 — Rotation FEFO",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "RETAILSAFE-001",
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-003",
+      "path": "fiches_strategies/STR_003_mise_en_avant_fr.md",
+      "title": "STR-003 — Mise en avant des produits",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "RETAILSAFE-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-004",
+      "path": "fiches_strategies/STR_004_offre_groupee_fr.md",
+      "title": "STR-004 — Offre groupée",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-005",
+      "path": "fiches_strategies/STR_005_panier_antigaspillage_fr.md",
+      "title": "STR-005 — Panier anti-gaspillage",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-006",
+      "path": "fiches_strategies/STR_006_don_alimentaire_fr.md",
+      "title": "STR-006 — Don alimentaire",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "ONSSA-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-007",
+      "path": "fiches_strategies/STR_007_retour_fournisseur_fr.md",
+      "title": "STR-007 — Retour fournisseur",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "ONSSA-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-008",
+      "path": "fiches_strategies/STR_008_optimisation_reapprovisionnement_fr.md",
+      "title": "STR-008 — Optimisation du réapprovisionnement",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-009",
+      "path": "fiches_strategies/STR_009_optimisation_conservation_fr.md",
+      "title": "STR-009 — Optimisation de la conservation",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "ONSSA-003",
+        "ONSSA-002",
+        "RETAILSAFE-001",
+        "REFED-001",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    },
+    {
+      "source_id": "STR-010",
+      "path": "fiches_strategies/STR_010_retrait_non_conformes_fr.md",
+      "title": "STR-010 — Retrait des produits non conformes",
+      "organization": "StockJuste",
+      "language": "fr",
+      "category": "fiches_strategies",
+      "source_type": "fiche_operationnelle",
+      "jurisdiction": "MA",
+      "url": null,
+      "publication_year": null,
+      "page_ranges": null,
+      "reference_ids": [
+        "ONSSA-001",
+        "ONSSA-002",
+        "REFED-003",
+        "FLW-001"
+      ],
+      "validation_status": "a_valider",
+      "notes": "Proposition opérationnelle MVP. Consulter la section Sources de référence et les limites dans la fiche; aucune garantie de conformité sanitaire ou de résultat commercial."
+    }
+  ]
+}
